@@ -1,26 +1,51 @@
 /**
- * [BRAND NAME] — Interactive UI, Mirpurkhas Zone Estimator & WhatsApp Order Engine
- * Vanilla ES6+ modular logic, zero runtime dependencies.
+ * KhasMilk — Interactive UI, Bilingual Toggle (EN/UR), Order Builder & Waitlist
  */
 
-import { BRAND_CONFIG, MIRPURKHAS_ZONES, PRODUCTS_CATALOG, TIMELINE_STEPS } from "./data.js";
+import { BRAND_CONFIG, DELIVERY_AREAS, TRANSLATIONS } from "./data.js";
 import { initMotion } from "./motion.js";
 
+let currentLang = "en";
+
 function buildWhatsAppUrl(message) {
-  return `https://wa.me/${BRAND_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
+  return `${BRAND_CONFIG.whatsappUrl}?text=${encodeURIComponent(message)}`;
+}
+
+function getPreferredLang() {
+  try {
+    const saved = localStorage.getItem("khasmilk_lang");
+    if (saved === "ur" || saved === "en") return saved;
+  } catch {
+    // Ignore storage access restrictions
+  }
+  return "en";
+}
+
+function savePreferredLang(lang) {
+  try {
+    localStorage.setItem("khasmilk_lang", lang);
+  } catch {
+    // Ignore storage access restrictions
+  }
+}
+
+function formatQty(value) {
+  return Number.isInteger(value) ? String(value) : String(Number(value.toFixed(2)));
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  currentLang = getPreferredLang();
+
   initHeaderBehavior();
-  initProductCards();
-  initTimelineInteraction();
-  initMirpurkhasEstimator();
+  const orderBuilderApi = initOrderBuilder();
+  initProductCard(orderBuilderApi);
+  initHeroActions(orderBuilderApi);
   initFaqAccordion();
-  initQuickOrderModal();
   initLaunchWaitlistForm();
-  initMotion({
-    onTimelineProgress: (stepIndex) => setActiveTimelineStep(stepIndex, false),
-  });
+  initLanguageToggle(orderBuilderApi);
+
+  applyLanguage(currentLang, orderBuilderApi);
+  initMotion();
 });
 
 /* ==========================================================================
@@ -54,7 +79,7 @@ function initHeaderBehavior() {
     };
 
     menuBtn.addEventListener("click", () => toggleMenu());
-    mobileNav.querySelectorAll("a, button").forEach((el) => {
+    mobileNav.querySelectorAll("a").forEach((el) => {
       el.addEventListener("click", () => toggleMenu(false));
     });
     document.addEventListener("keydown", (e) => {
@@ -67,300 +92,303 @@ function initHeaderBehavior() {
 }
 
 /* ==========================================================================
-   2. Product Cards: Size Selector + Nutrition/Purity Accordion + Quick Order
+   2. Hero Actions ("Try 3 days" pre-selects 3-day trial & scrolls to builder)
    ========================================================================== */
-function initProductCards() {
-  const productState = {
-    milk: PRODUCTS_CATALOG.milk.defaultSize,
-    yogurt: PRODUCTS_CATALOG.yogurt.defaultSize,
-  };
+function initHeroActions(orderBuilderApi) {
+  const tryBtn = document.getElementById("hero-try-3days-btn");
+  const builderSection = document.getElementById("order-builder");
 
-  // Size selector buttons
-  document.querySelectorAll("[data-size-btn]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const productId = btn.dataset.productId;
-      const size = btn.dataset.sizeBtn;
-      if (!productId || !size) return;
-
-      productState[productId] = size;
-
-      // Update active pill styling within this product group
-      document.querySelectorAll(`[data-size-btn][data-product-id="${productId}"]`).forEach((sibling) => {
-        const active = sibling === btn;
-        sibling.setAttribute("aria-pressed", String(active));
-        sibling.classList.toggle("bg-[#1638A6]", active);
-        sibling.classList.toggle("text-white", active);
-        sibling.classList.toggle("border-[#1638A6]", active);
-        sibling.classList.toggle("bg-white", !active);
-        sibling.classList.toggle("text-[#11192E]", !active);
-        sibling.classList.toggle("border-[#1638A6]/20", !active);
-      });
-
-      // Update selected size readout if present
-      const sizeReadout = document.querySelector(`[data-selected-size-label="${productId}"]`);
-      if (sizeReadout) {
-        sizeReadout.textContent = size;
-      }
+  if (tryBtn && builderSection && orderBuilderApi) {
+    tryBtn.addEventListener("click", () => {
+      orderBuilderApi.setPlan("trial");
+      builderSection.scrollIntoView({ behavior: "smooth", block: "start" });
     });
-  });
-
-  // Nutrition & Purity Specs Accordions
-  document.querySelectorAll("[data-spec-toggle]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const targetId = btn.getAttribute("aria-controls");
-      const panel = targetId ? document.getElementById(targetId) : null;
-      if (!panel) return;
-
-      const isExpanded = btn.getAttribute("aria-expanded") === "true";
-      btn.setAttribute("aria-expanded", String(!isExpanded));
-      panel.classList.toggle("is-open", !isExpanded);
-    });
-  });
-
-  // Order via WhatsApp buttons on product cards open the Quick Order Modal pre-filled
-  document.querySelectorAll("[data-open-order-product]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const productId = btn.dataset.openOrderProduct || "milk";
-      const chosenSize = productState[productId] || PRODUCTS_CATALOG[productId]?.defaultSize || "1 Litre";
-      window.openQuickOrderModal({ productId, size: chosenSize });
-    });
-  });
-}
-
-/* ==========================================================================
-   3. Interactive 4-Step Farm-to-Doorstep Timeline
-   ========================================================================== */
-let currentTimelineIndex = 0;
-
-function setActiveTimelineStep(index, updateDetail = true) {
-  if (index < 0 || index >= TIMELINE_STEPS.length) return;
-  currentTimelineIndex = index;
-
-  document.querySelectorAll("[data-timeline-step]").forEach((card, idx) => {
-    const active = idx === index;
-    card.classList.toggle("is-active", active);
-    card.setAttribute("aria-current", active ? "step" : "false");
-  });
-
-  if (updateDetail) {
-    const progressLine = document.getElementById("timeline-progress-line");
-    if (progressLine) {
-      progressLine.style.transform = `scaleX(${(index + 1) / TIMELINE_STEPS.length})`;
-    }
   }
 }
 
-function initTimelineInteraction() {
-  const stepCards = document.querySelectorAll("[data-timeline-step]");
-  if (!stepCards.length) return;
+/* ==========================================================================
+   3. Single Product Card (Scrolls to Single Order Builder)
+   ========================================================================== */
+function initProductCard(orderBuilderApi) {
+  const orderBtn = document.getElementById("product-order-btn");
+  const builderSection = document.getElementById("order-builder");
 
-  setActiveTimelineStep(0, true);
-
-  stepCards.forEach((card, idx) => {
-    card.addEventListener("click", () => setActiveTimelineStep(idx, true));
-    card.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        setActiveTimelineStep(idx, true);
-      }
+  if (orderBtn && builderSection && orderBuilderApi) {
+    orderBtn.addEventListener("click", () => {
+      orderBuilderApi.setQty(BRAND_CONFIG.minOrderKg);
+      builderSection.scrollIntoView({ behavior: "smooth", block: "start" });
     });
-  });
+  }
 }
 
 /* ==========================================================================
-   4. Mirpurkhas Coverage Checker & Interactive Order Estimator
+   4. Simplified WhatsApp Order Builder (EN + UR Live Total & Validation)
    ========================================================================== */
-function initMirpurkhasEstimator() {
+function initOrderBuilder() {
   const zoneSelect = document.getElementById("estimator-zone");
-  const zoneChips = document.querySelectorAll("[data-zone-chip]");
-  const statusPill = document.getElementById("zone-status-pill");
-  const morningTimeEl = document.getElementById("zone-morning-window");
-  const eveningTimeEl = document.getElementById("zone-evening-window");
-  const zoneNoteEl = document.getElementById("zone-route-note");
-
-  const planButtons = document.querySelectorAll("[data-plan-type]");
+  const qtyMinusBtn = document.getElementById("milk-qty-minus");
+  const qtyPlusBtn = document.getElementById("milk-qty-plus");
+  const qtyInput = document.getElementById("milk-qty-input");
+  const qtyErrorEl = document.getElementById("qty-error");
   const slotButtons = document.querySelectorAll("[data-delivery-slot]");
-  const milkQtyMinus = document.getElementById("milk-qty-minus");
-  const milkQtyPlus = document.getElementById("milk-qty-plus");
-  const milkQtyDisplay = document.getElementById("milk-qty-display");
-  const addYogurtCheck = document.getElementById("addon-yogurt");
-  const customerAddressInput = document.getElementById("estimator-address");
+  const planButtons = document.querySelectorAll("[data-plan-type]");
+  const nameInput = document.getElementById("estimator-name");
+  const landmarkInput = document.getElementById("estimator-address");
 
+  const totalEl = document.getElementById("order-live-total");
   const previewEl = document.getElementById("whatsapp-preview-text");
-  const previewRouteBadge = document.getElementById("preview-route-badge");
   const sendBtn = document.getElementById("estimator-whatsapp-btn");
   const copyBtn = document.getElementById("estimator-copy-btn");
   const copyFeedback = document.getElementById("estimator-copy-feedback");
 
-  if (!zoneSelect || !previewEl || !sendBtn) return;
+  if (!zoneSelect || !qtyInput || !previewEl || !sendBtn) return null;
 
   const state = {
-    zoneId: MIRPURKHAS_ZONES[0].id,
-    plan: "Daily Morning Subscription",
-    slot: "Morning (6:30 AM – 8:30 AM)",
-    milkLitres: 1.5,
-    addYogurt: false,
-    addressNote: "",
+    areaId: DELIVERY_AREAS[0].id,
+    qtyKg: BRAND_CONFIG.minOrderKg,
+    qtyRaw: String(BRAND_CONFIG.minOrderKg),
+    slot: "morning",
+    plan: "daily",
+    name: "",
+    landmark: "",
   };
 
-  function getSelectedZone() {
-    return MIRPURKHAS_ZONES.find((z) => z.id === state.zoneId) || MIRPURKHAS_ZONES[0];
+  function isQtyValid() {
+    return Number.isFinite(state.qtyKg) && state.qtyKg >= BRAND_CONFIG.minOrderKg;
   }
 
-  function renderZoneDetails() {
-    const zone = getSelectedZone();
-    if (statusPill) {
-      statusPill.textContent = `${zone.status} • ${zone.routeCode}`;
-    }
-    if (morningTimeEl) morningTimeEl.textContent = zone.morningWindow;
-    if (eveningTimeEl) eveningTimeEl.textContent = zone.eveningWindow;
-    if (zoneNoteEl) zoneNoteEl.textContent = zone.notes;
-
-    zoneChips.forEach((chip) => {
-      const active = chip.dataset.zoneChip === state.zoneId;
-      chip.setAttribute("aria-pressed", String(active));
-      chip.classList.toggle("bg-[#1638A6]", active);
-      chip.classList.toggle("text-white", active);
-      chip.classList.toggle("border-[#1638A6]", active);
-      chip.classList.toggle("bg-white", !active);
-      chip.classList.toggle("text-[#11192E]", !active);
-      chip.classList.toggle("border-[#1638A6]/20", !active);
+  function setButtonGroupState(buttons, attr, activeValue) {
+    buttons.forEach((btn) => {
+      const active = btn.dataset[attr] === activeValue;
+      btn.setAttribute("aria-pressed", String(active));
+      btn.classList.toggle("bg-[#1638A6]", active);
+      btn.classList.toggle("text-white", active);
+      btn.classList.toggle("border-[#1638A6]", active);
+      btn.classList.toggle("bg-white", !active);
+      btn.classList.toggle("text-[#11192E]", !active);
+      btn.classList.toggle("border-[#1638A6]/20", !active);
     });
   }
 
-  function buildEstimatorMessage() {
-    const zone = getSelectedZone();
-    const items = [`- Pure Farm-Fresh Milk: ${state.milkLitres} Litre(s)`];
-    if (state.addYogurt) items.push("- Artisanal Set Yogurt (Dahi): 1 kg");
-
-    const lines = [
-      `Assalam-o-Alaikum ${BRAND_CONFIG.brandName} Team,`,
-      `I would like to request fresh dairy delivery in Mirpurkhas:`,
-      ``,
-      `• Plan: ${state.plan}`,
-      `• Colony / Area: ${zone.name} (${zone.routeCode})`,
-      `• Preferred Slot: ${state.slot}`,
-      `• Daily Order:`,
-      ...items,
-    ];
-
-    if (state.addressNote.trim()) {
-      lines.push(`• Street / Landmark: ${state.addressNote.trim()}`);
-    }
-
-    lines.push(``, `Please confirm availability and morning delivery start date.`);
-    return lines.join("\n");
+  function getAreaLabel(areaId) {
+    const found = DELIVERY_AREAS.find((a) => a.id === areaId) || DELIVERY_AREAS[0];
+    return currentLang === "ur" ? found.ur : found.en;
   }
 
-  function updateEstimatorUI() {
-    const zone = getSelectedZone();
-    renderZoneDetails();
-    if (milkQtyDisplay) {
-      milkQtyDisplay.textContent = `${state.milkLitres} L`;
+  function getSlotLabel(slot) {
+    const t = TRANSLATIONS[currentLang];
+    return slot === "evening" ? t.slotEvening : t.slotMorning;
+  }
+
+  function getPlanLabel(plan) {
+    const t = TRANSLATIONS[currentLang];
+    if (plan === "trial") return t.planTrialOption;
+    if (plan === "onetime") return t.planOneTimeOption;
+    return t.planDailyOption;
+  }
+
+  function buildOrderMessage() {
+    const areaLabel = getAreaLabel(state.areaId);
+    const slotLabel = getSlotLabel(state.slot);
+    const planLabel = getPlanLabel(state.plan);
+    const qtyFormatted = formatQty(state.qtyKg);
+    const totalRs = Math.round(state.qtyKg * BRAND_CONFIG.pricePerKg);
+    const nameText = state.name.trim() || (currentLang === "ur" ? "نہیں لکھا گیا" : "Not provided");
+    const landmarkText = state.landmark.trim() || (currentLang === "ur" ? "نہیں لکھا گیا" : "Not provided");
+
+    if (currentLang === "ur") {
+      return [
+        `السلام علیکم ${BRAND_CONFIG.brandName}،`,
+        `میں میرپورخاص میں تازہ دودھ کا آرڈر دینا چاہتا/چاہتی ہوں:`,
+        ``,
+        `• نام: ${nameText}`,
+        `• علاقہ: ${areaLabel}`,
+        `• مقدار: ${qtyFormatted} کلو`,
+        `• کل رقم: ${qtyFormatted} کلو × Rs. ${BRAND_CONFIG.pricePerKg} = Rs. ${totalRs} (مفت ڈیلیوری)`,
+        `• وقت: ${slotLabel}`,
+        `• پلان: ${planLabel}`,
+        `• گھر / نشان: ${landmarkText}`,
+      ].join("\n");
     }
-    if (previewRouteBadge) {
-      previewRouteBadge.textContent = `${zone.routeCode} • ${zone.morningWindow}`;
+
+    return [
+      `Assalam-o-Alaikum ${BRAND_CONFIG.brandName},`,
+      `I would like to order fresh milk in Mirpurkhas:`,
+      ``,
+      `• Name: ${nameText}`,
+      `• Area: ${areaLabel}`,
+      `• Quantity: ${qtyFormatted} kg`,
+      `• Total: ${qtyFormatted} kg × Rs. ${BRAND_CONFIG.pricePerKg} = Rs. ${totalRs} (Free delivery)`,
+      `• Time slot: ${slotLabel}`,
+      `• Plan: ${planLabel}`,
+      `• Landmark: ${landmarkText}`,
+    ].join("\n");
+  }
+
+  function updateUI() {
+    const t = TRANSLATIONS[currentLang];
+    const valid = isQtyValid();
+
+    if (qtyMinusBtn) {
+      const atMin = !valid || state.qtyKg <= BRAND_CONFIG.minOrderKg;
+      qtyMinusBtn.disabled = atMin;
+      qtyMinusBtn.classList.toggle("opacity-50", atMin);
     }
-    const msg = buildEstimatorMessage();
+
+    if (qtyErrorEl) {
+      qtyErrorEl.textContent = valid ? "" : t.qtyMinError;
+      qtyErrorEl.classList.toggle("hidden", valid);
+    }
+
+    qtyInput.setAttribute("aria-invalid", String(!valid));
+    qtyInput.classList.toggle("border-red-600", !valid);
+    qtyInput.classList.toggle("border-[#1638A6]/20", valid);
+
+    setButtonGroupState(slotButtons, "deliverySlot", state.slot);
+    setButtonGroupState(planButtons, "planType", state.plan);
+
+    if (!valid) {
+      if (totalEl) totalEl.textContent = t.qtyMinError;
+      previewEl.textContent = t.qtyMinError;
+      sendBtn.setAttribute("aria-disabled", "true");
+      sendBtn.removeAttribute("href");
+      sendBtn.classList.add("opacity-50", "cursor-not-allowed");
+      if (copyBtn) {
+        copyBtn.disabled = true;
+        copyBtn.classList.add("opacity-50", "cursor-not-allowed");
+      }
+      return;
+    }
+
+    const qtyFormatted = formatQty(state.qtyKg);
+    const totalRs = Math.round(state.qtyKg * BRAND_CONFIG.pricePerKg);
+
+    if (totalEl) {
+      totalEl.textContent = `${qtyFormatted} kg × Rs. ${BRAND_CONFIG.pricePerKg} = Rs. ${totalRs}`;
+    }
+
+    const msg = buildOrderMessage();
     previewEl.textContent = msg;
+    sendBtn.setAttribute("aria-disabled", "false");
     sendBtn.href = buildWhatsAppUrl(msg);
+    sendBtn.classList.remove("opacity-50", "cursor-not-allowed");
+    if (copyBtn) {
+      copyBtn.disabled = false;
+      copyBtn.classList.remove("opacity-50", "cursor-not-allowed");
+    }
   }
 
   zoneSelect.addEventListener("change", (e) => {
-    state.zoneId = e.target.value;
-    updateEstimatorUI();
+    state.areaId = e.target.value;
+    updateUI();
   });
 
-  zoneChips.forEach((chip) => {
-    chip.addEventListener("click", () => {
-      state.zoneId = chip.dataset.zoneChip;
-      zoneSelect.value = state.zoneId;
-      updateEstimatorUI();
+  if (qtyMinusBtn) {
+    qtyMinusBtn.addEventListener("click", () => {
+      const current = Number.isFinite(state.qtyKg) ? state.qtyKg : BRAND_CONFIG.minOrderKg;
+      const next = Math.max(BRAND_CONFIG.minOrderKg, Number((current - BRAND_CONFIG.qtyStepKg).toFixed(2)));
+      state.qtyKg = next;
+      state.qtyRaw = formatQty(next);
+      qtyInput.value = state.qtyRaw;
+      updateUI();
+    });
+  }
+
+  if (qtyPlusBtn) {
+    qtyPlusBtn.addEventListener("click", () => {
+      const current = Number.isFinite(state.qtyKg) && state.qtyKg >= 0 ? state.qtyKg : 0;
+      const next = Math.max(BRAND_CONFIG.minOrderKg, Number((current + BRAND_CONFIG.qtyStepKg).toFixed(2)));
+      state.qtyKg = next;
+      state.qtyRaw = formatQty(next);
+      qtyInput.value = state.qtyRaw;
+      updateUI();
+    });
+  }
+
+  qtyInput.addEventListener("input", (e) => {
+    state.qtyRaw = e.target.value;
+    const parsed = parseFloat(e.target.value);
+    state.qtyKg = Number.isFinite(parsed) ? parsed : NaN;
+    updateUI();
+  });
+
+  sendBtn.addEventListener("click", (e) => {
+    if (!isQtyValid()) {
+      e.preventDefault();
+      qtyInput.focus();
+      updateUI();
+    }
+  });
+
+  slotButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.slot = btn.dataset.deliverySlot || "morning";
+      updateUI();
     });
   });
 
   planButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
-      state.plan = btn.dataset.planType;
-      planButtons.forEach((b) => {
-        const active = b === btn;
-        b.setAttribute("aria-pressed", String(active));
-        b.classList.toggle("bg-[#1638A6]", active);
-        b.classList.toggle("text-white", active);
-        b.classList.toggle("bg-white", !active);
-        b.classList.toggle("text-[#11192E]", !active);
-      });
-      updateEstimatorUI();
+      state.plan = btn.dataset.planType || "daily";
+      updateUI();
     });
   });
 
-  slotButtons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      state.slot = btn.dataset.deliverySlot;
-      slotButtons.forEach((b) => {
-        const active = b === btn;
-        b.setAttribute("aria-pressed", String(active));
-        b.classList.toggle("bg-[#1638A6]", active);
-        b.classList.toggle("text-white", active);
-        b.classList.toggle("bg-white", !active);
-        b.classList.toggle("text-[#11192E]", !active);
-      });
-      updateEstimatorUI();
-    });
-  });
-
-  if (milkQtyMinus) {
-    milkQtyMinus.addEventListener("click", () => {
-      state.milkLitres = Math.max(0.5, Number((state.milkLitres - 0.5).toFixed(1)));
-      updateEstimatorUI();
+  if (nameInput) {
+    nameInput.addEventListener("input", (e) => {
+      state.name = e.target.value;
+      updateUI();
     });
   }
 
-  if (milkQtyPlus) {
-    milkQtyPlus.addEventListener("click", () => {
-      state.milkLitres = Math.min(10, Number((state.milkLitres + 0.5).toFixed(1)));
-      updateEstimatorUI();
-    });
-  }
-
-  if (addYogurtCheck) {
-    addYogurtCheck.addEventListener("change", (e) => {
-      state.addYogurt = e.target.checked;
-      updateEstimatorUI();
-    });
-  }
-
-  if (customerAddressInput) {
-    customerAddressInput.addEventListener("input", (e) => {
-      state.addressNote = e.target.value;
-      updateEstimatorUI();
+  if (landmarkInput) {
+    landmarkInput.addEventListener("input", (e) => {
+      state.landmark = e.target.value;
+      updateUI();
     });
   }
 
   if (copyBtn) {
     copyBtn.addEventListener("click", async () => {
-      const text = buildEstimatorMessage();
+      if (!isQtyValid()) return;
+      const text = buildOrderMessage();
+      const t = TRANSLATIONS[currentLang];
       try {
         await navigator.clipboard.writeText(text);
         if (copyFeedback) {
-          copyFeedback.textContent = "Copied! Paste directly in WhatsApp.";
+          copyFeedback.textContent = t.copiedFeedback;
           copyFeedback.classList.remove("opacity-0");
           setTimeout(() => copyFeedback.classList.add("opacity-0"), 2600);
         }
       } catch {
         if (copyFeedback) {
-          copyFeedback.textContent = "Press Ctrl+C to copy the preview text.";
+          copyFeedback.textContent = t.copyFallbackFeedback;
           copyFeedback.classList.remove("opacity-0");
         }
       }
     });
   }
 
-  updateEstimatorUI();
+  updateUI();
+
+  return {
+    refresh: updateUI,
+    setPlan: (plan) => {
+      state.plan = plan;
+      updateUI();
+    },
+    setQty: (qty) => {
+      const next = Math.max(BRAND_CONFIG.minOrderKg, qty);
+      state.qtyKg = next;
+      state.qtyRaw = formatQty(next);
+      qtyInput.value = state.qtyRaw;
+      updateUI();
+    },
+  };
 }
 
 /* ==========================================================================
-   5. Health & Nutrition FAQ Accordion
+   5. 6-Question FAQ Accordion
    ========================================================================== */
 function initFaqAccordion() {
   const faqTriggers = document.querySelectorAll("[data-faq-trigger]");
@@ -372,7 +400,6 @@ function initFaqAccordion() {
 
       const isExpanded = btn.getAttribute("aria-expanded") === "true";
 
-      // Close sibling items for clean editorial focus
       faqTriggers.forEach((otherBtn) => {
         if (otherBtn !== btn) {
           otherBtn.setAttribute("aria-expanded", "false");
@@ -388,147 +415,119 @@ function initFaqAccordion() {
 }
 
 /* ==========================================================================
-   6. Quick WhatsApp Order Drawer / Modal
-   ========================================================================== */
-function initQuickOrderModal() {
-  const modal = document.getElementById("quick-order-modal");
-  const closeBtns = document.querySelectorAll("[data-close-modal]");
-  const productSelect = document.getElementById("modal-product");
-  const sizeInput = document.getElementById("modal-size");
-  const zoneSelect = document.getElementById("modal-zone");
-  const slotSelect = document.getElementById("modal-slot");
-  const nameInput = document.getElementById("modal-name");
-  const submitLink = document.getElementById("modal-whatsapp-submit");
-
-  if (!modal || !productSelect || !sizeInput || !zoneSelect || !slotSelect || !submitLink) return;
-
-  let lastFocusedEl = null;
-
-  function syncModalWhatsAppLink() {
-    const productOption = productSelect.options[productSelect.selectedIndex]?.text || "Pure Farm-Fresh Milk";
-    const size = sizeInput.value.trim() || "1 Litre";
-    const zone = zoneSelect.value;
-    const slot = slotSelect.value;
-    const customer = nameInput?.value.trim();
-
-    const lines = [
-      `Assalam-o-Alaikum ${BRAND_CONFIG.brandName},`,
-      `Quick Doorstep Order (Mirpurkhas):`,
-      `• Product: ${productOption}`,
-      `• Pack Size: ${size}`,
-      `• Area: ${zone}`,
-      `• Preferred Window: ${slot}`,
-    ];
-    if (customer) lines.push(`• Name / Street: ${customer}`);
-    lines.push(`Please confirm my morning delivery!`);
-
-    submitLink.href = buildWhatsAppUrl(lines.join("\n"));
-  }
-
-  window.openQuickOrderModal = ({ productId = "milk", size = "1 Litre" } = {}) => {
-    lastFocusedEl = document.activeElement;
-    productSelect.value = productId;
-    sizeInput.value = size;
-    syncModalWhatsAppLink();
-
-    modal.classList.add("is-open");
-    modal.setAttribute("aria-hidden", "false");
-    document.body.style.overflow = "hidden";
-
-    setTimeout(() => {
-      productSelect.focus();
-    }, 60);
-  };
-
-  function closeModal() {
-    modal.classList.remove("is-open");
-    modal.setAttribute("aria-hidden", "true");
-    document.body.style.overflow = "";
-    if (lastFocusedEl && typeof lastFocusedEl.focus === "function") {
-      lastFocusedEl.focus();
-    }
-  }
-
-  document.querySelectorAll("[data-open-quick-order]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      window.openQuickOrderModal({
-        productId: btn.dataset.defaultProduct || "milk",
-        size: btn.dataset.defaultSize || "1 Litre",
-      });
-    });
-  });
-
-  closeBtns.forEach((btn) => btn.addEventListener("click", closeModal));
-
-  modal.addEventListener("click", (e) => {
-    if (e.target === modal) closeModal();
-  });
-
-  function getModalFocusables() {
-    return Array.from(
-      modal.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])')
-    ).filter((el) => !el.hasAttribute("disabled") && el.offsetParent !== null);
-  }
-
-  document.addEventListener("keydown", (e) => {
-    if (!modal.classList.contains("is-open")) return;
-    if (e.key === "Escape") {
-      closeModal();
-      return;
-    }
-    if (e.key === "Tab") {
-      const focusables = getModalFocusables();
-      if (!focusables.length) return;
-      const first = focusables[0];
-      const last = focusables[focusables.length - 1];
-      if (e.shiftKey && document.activeElement === first) {
-        e.preventDefault();
-        last.focus();
-      } else if (!e.shiftKey && document.activeElement === last) {
-        e.preventDefault();
-        first.focus();
-      }
-    }
-  });
-
-  [productSelect, sizeInput, zoneSelect, slotSelect, nameInput].forEach((field) => {
-    if (field) {
-      field.addEventListener("input", syncModalWhatsAppLink);
-      field.addEventListener("change", syncModalWhatsAppLink);
-    }
-  });
-}
-
-/* ==========================================================================
-   7. Footer Cheese & Ghee Waitlist Form
+   6. Launch Waitlist Form (WhatsApp Number Only -> Google Forms)
    ========================================================================== */
 function initLaunchWaitlistForm() {
   const form = document.getElementById("waitlist-form");
   const input = document.getElementById("waitlist-contact");
   const statusEl = document.getElementById("waitlist-status");
-  const waBtn = document.getElementById("waitlist-whatsapp-link");
 
   if (!form || !input || !statusEl) return;
 
-  form.addEventListener("submit", (e) => {
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
-    const val = input.value.trim();
-    if (val.length < 5) {
-      statusEl.textContent = "Please enter a valid WhatsApp number or email address.";
-      statusEl.className = "mt-2 text-xs text-[#FBF2DF]";
+    const t = TRANSLATIONS[currentLang];
+    const raw = input.value.trim();
+    const digits = raw.replace(/\D/g, "");
+
+    if (digits.length < 10 || digits.length > 15) {
+      statusEl.textContent = t.waitlistInvalid;
+      statusEl.className = "min-h-[1rem] text-xs text-[#FBF2DF]";
       input.focus();
       return;
     }
 
-    const msg = `Assalam-o-Alaikum ${BRAND_CONFIG.brandName}, please notify me (${val}) when Flavored Milk, Artisanal Cheese & Pure Bilona Desi Ghee launch in Mirpurkhas!`;
-    if (waBtn) {
-      waBtn.href = buildWhatsAppUrl(msg);
-      waBtn.classList.remove("hidden");
-      waBtn.classList.add("inline-flex");
+    const payload = new FormData();
+    payload.append(BRAND_CONFIG.waitlistForm.entryKey, raw);
+
+    try {
+      await fetch(BRAND_CONFIG.waitlistForm.actionUrl, {
+        method: "POST",
+        mode: "no-cors",
+        body: payload,
+      });
+    } catch {
+      // Offline or blocked; status feedback still updates cleanly
     }
 
-    statusEl.textContent = "You're on the early-access list for Mirpurkhas Flavored Milk, Cheese & Desi Ghee.";
-    statusEl.className = "mt-2 text-xs text-[#DCE7FB]";
+    statusEl.textContent = t.waitlistSuccess;
+    statusEl.className = "min-h-[1rem] text-xs text-[#DCE7FB]";
     input.value = "";
   });
+}
+
+/* ==========================================================================
+   7. English / Urdu Language Toggle (Persisted in localStorage)
+   ========================================================================== */
+function initLanguageToggle(orderBuilderApi) {
+  const toggleBtn = document.getElementById("lang-toggle");
+  if (!toggleBtn) return;
+
+  toggleBtn.addEventListener("click", () => {
+    currentLang = currentLang === "en" ? "ur" : "en";
+    savePreferredLang(currentLang);
+    applyLanguage(currentLang, orderBuilderApi);
+  });
+}
+
+function applyLanguage(lang, orderBuilderApi) {
+  const t = TRANSLATIONS[lang] || TRANSLATIONS.en;
+  const htmlEl = document.documentElement;
+
+  htmlEl.setAttribute("lang", lang);
+  htmlEl.setAttribute("dir", lang === "ur" ? "rtl" : "ltr");
+
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    const key = el.dataset.i18n;
+    if (key && Object.prototype.hasOwnProperty.call(t, key)) {
+      el.textContent = t[key];
+    }
+  });
+
+  const nameInput = document.getElementById("estimator-name");
+  if (nameInput) nameInput.placeholder = t.stepNamePlaceholder;
+
+  const addressInput = document.getElementById("estimator-address");
+  if (addressInput) addressInput.placeholder = t.stepLandmarkPlaceholder;
+
+  const waitlistInput = document.getElementById("waitlist-contact");
+  if (waitlistInput) waitlistInput.placeholder = t.waitlistPlaceholder;
+
+  const zoneSelect = document.getElementById("estimator-zone");
+  if (zoneSelect) {
+    Array.from(zoneSelect.options).forEach((opt) => {
+      const area = DELIVERY_AREAS.find((a) => a.id === opt.value);
+      if (area) opt.textContent = lang === "ur" ? area.ur : area.en;
+    });
+  }
+
+  const areasList = document.getElementById("delivery-areas-list");
+  if (areasList) {
+    Array.from(areasList.children).forEach((li, idx) => {
+      const area = DELIVERY_AREAS[idx];
+      if (area) li.textContent = lang === "ur" ? area.ur : area.en;
+    });
+  }
+
+  const heroWa = document.getElementById("hero-whatsapp-cta");
+  if (heroWa) {
+    heroWa.href = buildWhatsAppUrl(
+      lang === "ur"
+        ? "السلام علیکم KhasMilk، میں تازہ دودھ آرڈر کرنا چاہتا/چاہتی ہوں۔"
+        : "Assalam-o-Alaikum KhasMilk, I would like to order fresh milk."
+    );
+  }
+
+  const unlistedLink = document.getElementById("unlisted-area-link");
+  if (unlistedLink) {
+    unlistedLink.href = buildWhatsAppUrl(
+      lang === "ur"
+        ? "السلام علیکم KhasMilk، میرا علاقہ فہرست میں نہیں ہے۔ کیا آپ میرے علاقے میں ڈیلیوری کرتے ہیں؟"
+        : "Assalam-o-Alaikum KhasMilk, my area is not listed. Do you deliver to my location in Mirpurkhas?"
+    );
+  }
+
+  if (orderBuilderApi) {
+    orderBuilderApi.refresh();
+  }
 }
