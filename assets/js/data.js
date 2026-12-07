@@ -7,7 +7,7 @@ export const BRAND_CONFIG = {
   brandName: "KHASMILK",
   city: "Mirpurkhas, Sindh",
   // Replace with your official Pakistan WhatsApp number in international format (no '+' or spaces)
-  whatsappNumber: "923000000000",
+  whatsappNumber: "923403031199",
   supportHours: "Daily, 6:00 AM – 10:00 PM PKT",
 };
 
