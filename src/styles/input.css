@@ -1,0 +1,296 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   [BRAND NAME] — Royal Blue & Pure Milk White Design System
+   Palette: Crisp Porcelain White, Ice Mist Surface, Royal Cobalt Blue,
+            Sovereign Navy, Glacial Azure, Warm Butter Gold
+   ========================================================================== */
+
+:root {
+  --bg-canvas: #FFFFFF;
+  --bg-surface: #EEF3FA;
+  --bg-surface-alt: #E2EAF6;
+  --brand-royal: #1638A6;
+  --brand-navy: #0B1F5E;
+  --brand-azure: #2449B8;
+  --brand-azure-soft: rgba(36, 73, 184, 0.1);
+  --accent-gold: #D4942A;
+  --accent-gold-hover: #E3A73F;
+  --accent-gold-soft: #FBF2DF;
+  --text-charcoal: #11192E;
+  --text-muted: #46536E;
+  --border-subtle: rgba(22, 56, 166, 0.12);
+  --border-strong: rgba(22, 56, 166, 0.24);
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --radius-card: 1.5rem;
+  --radius-pill: 9999px;
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@theme {
+  --color-canvas: #FFFFFF;
+  --color-surface: #EEF3FA;
+  --color-royal: #1638A6;
+  --color-navy: #0B1F5E;
+  --color-azure: #2449B8;
+  --color-gold: #D4942A;
+  --color-charcoal: #11192E;
+  --color-muted: #46536E;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-canvas);
+    color: var(--text-charcoal);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-charcoal);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    color: var(--brand-navy);
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background-color: #DCE7FB;
+    color: var(--brand-navy);
+  }
+
+  /* Accessible keyboard focus ring */
+  :focus-visible {
+    outline: 2px solid var(--accent-gold);
+    outline-offset: 3px;
+  }
+}
+
+/* ==========================================================================
+   Swappable Logo Slot (Zero Layout Shift)
+   ========================================================================== */
+.brand-logo-slot {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.25rem;
+  min-height: 2.5rem;
+  flex-shrink: 0;
+}
+
+@media (min-width: 640px) {
+  .brand-logo-slot {
+    min-width: 10.5rem;
+  }
+}
+
+.brand-logo-slot svg,
+.brand-logo-slot img {
+  max-height: 1.75rem;
+  width: auto;
+  display: block;
+}
+
+/* ==========================================================================
+   Sticky Glassmorphic Navbar
+   ========================================================================== */
+.site-header {
+  background-color: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border-subtle);
+  transition: background-color 0.3s var(--ease-editorial), border-color 0.3s var(--ease-editorial);
+}
+
+.site-header.is-scrolled {
+  background-color: rgba(255, 255, 255, 0.96);
+  border-bottom-color: var(--border-strong);
+}
+
+/* ==========================================================================
+   Editorial Surfaces, Cards & Dimensional Artwork Staging
+   ========================================================================== */
+.surface-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  box-shadow: 0 10px 30px -18px rgba(11, 31, 94, 0.16);
+  transition: transform 0.35s var(--ease-editorial), border-color 0.35s var(--ease-editorial), box-shadow 0.35s var(--ease-editorial);
+}
+
+.surface-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: 0 18px 36px -18px rgba(22, 56, 166, 0.22);
+}
+
+.svg-grain-bg {
+  background: radial-gradient(circle at 50% 35%, #FFFFFF 0%, #EEF3FA 72%, #E2EAF6 100%);
+}
+
+/* ==========================================================================
+   Accordions (Product Nutrition Specs & FAQ)
+   ========================================================================== */
+.accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.35s var(--ease-editorial);
+}
+
+.accordion-panel.is-open {
+  grid-template-rows: 1fr;
+}
+
+.accordion-inner {
+  overflow: hidden;
+}
+
+.accordion-chevron {
+  transition: transform 0.3s var(--ease-editorial);
+}
+
+[aria-expanded="true"] .accordion-chevron {
+  transform: rotate(180deg);
+}
+
+/* ==========================================================================
+   Interactive Timeline Step States
+   ========================================================================== */
+.timeline-step-card {
+  transition: transform 0.3s var(--ease-editorial), border-color 0.3s var(--ease-editorial), background-color 0.3s var(--ease-editorial);
+}
+
+.timeline-step-card.is-active {
+  background-color: #FFFFFF;
+  border-color: var(--brand-royal);
+  box-shadow: 0 14px 30px -16px rgba(22, 56, 166, 0.25);
+}
+
+.timeline-step-card.is-active .step-index-badge {
+  background-color: var(--brand-royal);
+  color: #FFFFFF;
+}
+
+/* ==========================================================================
+   Drawer / Modal Transitions (Compositor-Friendly + Accessible Visibility)
+   ========================================================================== */
+.order-modal-backdrop {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.28s var(--ease-editorial), visibility 0.28s var(--ease-editorial);
+}
+
+.order-modal-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.order-modal-panel {
+  transform: translateY(20px) scale(0.98);
+  opacity: 0;
+  transition: transform 0.32s var(--ease-editorial), opacity 0.28s var(--ease-editorial);
+}
+
+.order-modal-backdrop.is-open .order-modal-panel {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+
+/* ==========================================================================
+   Scroll-Driven & Reveal Animations (Compositor-Only: transform & opacity)
+   Progressive enhancement: elements stay visible unless JS motion arms them.
+   ========================================================================== */
+html.motion-armed .reveal-item:not([data-hero-reveal]) {
+  opacity: 0;
+  transform: translateY(22px);
+  will-change: transform, opacity;
+}
+
+html.motion-armed:not(.has-gsap) .reveal-item.is-visible:not([data-hero-reveal]) {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.65s var(--ease-editorial), transform 0.65s var(--ease-editorial);
+}
+
+html.motion-armed.has-gsap .reveal-item.is-visible {
+  opacity: 1;
+  transform: none;
+  will-change: auto;
+}
+
+/* Native CSS Scroll-Driven Animation Progress Bar */
+@supports (animation-timeline: scroll()) {
+  .scroll-progress-bar {
+    transform-origin: left center;
+    animation: scaleProgress linear both;
+    animation-timeline: scroll(root);
+  }
+
+  @keyframes scaleProgress {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+}
+
+/* Subtle floating badge micro-motion on hero callouts */
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.float-callout-slow {
+  animation: gentleFloat 5.5s ease-in-out infinite;
+}
+
+.float-callout-delayed {
+  animation: gentleFloat 6.2s ease-in-out 1.4s infinite;
+}
+
+/* ==========================================================================
+   Strict Reduced Motion Support
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal-item {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .float-callout-slow,
+  .float-callout-delayed {
+    animation: none !important;
+  }
+}

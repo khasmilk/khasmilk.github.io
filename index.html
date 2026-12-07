@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KHASMILK — Pure Fresh Milk &amp; Artisanal Dairy Delivered in Mirpurkhas</title>
+  <meta name="description" content="100% pure, lactometer-verified fresh farm milk delivered straight after morning milking to Satellite Town, Hirabad, Mirwah Road, Bagh-e-Basheer, and homes across Mirpurkhas, Sindh." />
+  <meta name="theme-color" content="#1638A6" />
+  <meta property="og:title" content="KHASMILK — Farm-to-Door Fresh Milk in Mirpurkhas" />
+  <meta property="og:description" content="Zero water added. Zero preservatives. Freshly milked every dawn and delivered straight to your Mirpurkhas doorstep within hours." />
+  <meta property="og:type" content="website" />
+
+  <!-- Minimalist Inline SVG Favicon (Royal Blue & Butter Gold) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231638A6'/%3E%3Cpath d='M13 6h6v3l2.5 3.5V25a1.5 1.5 0 0 1-1.5 1.5h-8A1.5 1.5 0 0 1 10.5 25V12.5L13 9V6Z' fill='%23FFFFFF' stroke='%23D4942A' stroke-width='1.5'/%3E%3C/svg%3E" />
+
+  <!-- Editorial & Geometric Sans Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Compiled Production Stylesheet -->
+  <link rel="stylesheet" href="./assets/css/styles.css" />
+  <script>
+    if (location.protocol !== "file:" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.documentElement.classList.add("motion-armed");
+    }
+  </script>
+</head>
+<body class="bg-white text-[#11192E] antialiased selection:bg-[#DCE7FB] selection:text-[#0B1F5E]">
+
+  <!-- Skip to Content Link for Screen Readers & Keyboard Users -->
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-full focus:bg-[#1638A6] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white">
+    Skip to main content
+  </a>
+
+  <!-- Subtle Top Scroll Progress Line -->
+  <div aria-hidden="true" class="scroll-progress-bar fixed top-0 left-0 right-0 z-[60] h-[3px] bg-[#D4942A]"></div>
+
+  <!-- ========================================================================
+       1. STICKY GLASSMORPHIC NAVBAR
+       ======================================================================== -->
+  <header id="site-header" class="site-header sticky top-0 z-50">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
+
+      <!-- Brand Logo & Purity Slogan -->
+      <a href="#top" class="group inline-flex items-center focus-visible:rounded-lg" aria-label="KHASMILK Home">
+        <div id="brand-logo-slot" class="brand-logo-slot">
+          <img
+            src="./assets/images/khasmilk-logo.png"
+            alt="KHASMILK"
+            width="300"
+            height="42"
+            class="h-[20px] w-auto sm:h-[24px]"
+          />
+          <span class="text-[9px] font-semibold uppercase tracking-[0.14em] text-[#2449B8] whitespace-nowrap sm:text-[10px] sm:tracking-[0.16em]">Pure. Healthy. Khas.</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav aria-label="Primary Navigation" class="hidden items-center gap-8 lg:flex">
+        <a href="#our-promise" class="text-sm font-semibold text-[#11192E] transition-colors hover:text-[#1638A6]">Our Promise</a>
+        <a href="#products" class="text-sm font-semibold text-[#11192E] transition-colors hover:text-[#1638A6]">Products</a>
+        <a href="#quality-standards" class="text-sm font-semibold text-[#11192E] transition-colors hover:text-[#1638A6]">Quality Standards</a>
+        <a href="#mirpurkhas-delivery" class="text-sm font-semibold text-[#11192E] transition-colors hover:text-[#1638A6]">Mirpurkhas Delivery</a>
+      </nav>
+
+      <!-- Navbar CTA & Mobile Toggle -->
+      <div class="flex shrink-0 items-center gap-2 sm:gap-3">
+        <button
+          type="button"
+          data-open-quick-order
+          data-default-product="milk"
+          data-default-size="1 Litre"
+          class="inline-flex shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full bg-[#1638A6] px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#0B1F5E] sm:gap-2 sm:px-5 sm:py-2.5 sm:text-sm"
+        >
+          <span class="sm:hidden">Order Milk</span>
+          <span class="hidden sm:inline">Order Fresh Milk</span>
+          <!-- Lucide ArrowRight -->
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14" />
+            <path d="m12 5 7 7-7 7" />
+          </svg>
+        </button>
+
+        <button
+          id="mobile-menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-nav-drawer"
+          aria-label="Toggle navigation menu"
+          class="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#1638A6]/20 bg-[#EEF3FA] text-[#0B1F5E] lg:hidden"
+        >
+          <svg data-menu-icon-open width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" x2="20" y1="8" y2="8" />
+            <line x1="4" x2="20" y1="16" y2="16" />
+          </svg>
+          <svg data-menu-icon-close class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-nav-drawer" class="hidden border-t border-[#1638A6]/10 bg-white px-4 py-4 lg:hidden">
+      <nav aria-label="Mobile Navigation" class="flex flex-col gap-3">
+        <a href="#our-promise" class="rounded-xl px-3 py-2 text-sm font-semibold text-[#11192E] hover:bg-[#EEF3FA]">Our Promise</a>
+        <a href="#products" class="rounded-xl px-3 py-2 text-sm font-semibold text-[#11192E] hover:bg-[#EEF3FA]">Products</a>
+        <a href="#quality-standards" class="rounded-xl px-3 py-2 text-sm font-semibold text-[#11192E] hover:bg-[#EEF3FA]">Quality Standards</a>
+        <a href="#mirpurkhas-delivery" class="rounded-xl px-3 py-2 text-sm font-semibold text-[#11192E] hover:bg-[#EEF3FA]">Mirpurkhas Delivery</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <!-- ======================================================================
+         2. HERO SECTION (ABOVE THE FOLD)
+         ====================================================================== -->
+    <section id="top" class="relative overflow-hidden pt-10 pb-16 sm:pt-14 sm:pb-24 lg:pt-20 lg:pb-28">
+      <div class="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8">
+
+        <!-- Left Column: Editorial Headline & Trust CTAs -->
+        <div class="lg:col-span-6 xl:col-span-6">
+          <div data-hero-reveal class="reveal-item inline-flex items-center gap-2 rounded-full border border-[#2449B8]/25 bg-[#EEF3FA] px-3.5 py-1.5 text-xs font-semibold tracking-wide text-[#0B1F5E] sm:text-[13px]">
+            <span class="h-2 w-2 rounded-full bg-[#1638A6]" aria-hidden="true"></span>
+            <span>Freshly Milked Daily &bull; Zero Middlemen &bull; Mirpurkhas</span>
+          </div>
+
+          <h1 data-hero-reveal class="reveal-item mt-6 font-display text-4xl font-semibold leading-[1.08] tracking-tight text-[#0B1F5E] sm:text-5xl lg:text-[3.55rem]">
+            Pure, untouched milk straight from the farm.
+          </h1>
+
+          <p data-hero-reveal class="reveal-item mt-5 max-w-xl text-base leading-relaxed text-[#46536E] sm:text-lg">
+            For Mirpurkhas families who refuse watered-down or chemically preserved milk. Every morning and evening, we verify butterfat and purity by lab lactometer and deliver single-origin farm milk directly into your kitchen vessel within hours of milking.
+          </p>
+
+          <div data-hero-reveal class="reveal-item mt-8 flex flex-col gap-3.5 sm:flex-row sm:items-center">
+            <a
+              href="#mirpurkhas-delivery"
+              class="inline-flex items-center justify-center gap-2.5 rounded-full bg-[#1638A6] px-7 py-3.5 text-sm font-bold text-white shadow-[0_12px_28px_-10px_rgba(22,56,166,0.55)] transition-colors hover:bg-[#0B1F5E] sm:text-base"
+            >
+              <span>Start Daily Delivery</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </a>
+
+            <a
+              href="#quality-standards"
+              class="inline-flex items-center justify-center gap-2 rounded-full border border-[#1638A6]/25 bg-white px-6 py-3.5 text-sm font-semibold text-[#0B1F5E] transition-colors hover:border-[#1638A6] hover:bg-[#EEF3FA] sm:text-base"
+            >
+              <!-- Lucide ShieldCheck -->
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+                <path d="m9 12 2 2 4-4" />
+              </svg>
+              <span>See Our Quality Standards</span>
+            </a>
+          </div>
+
+          <!-- Editorial Proof Bar -->
+          <dl data-hero-reveal class="reveal-item mt-10 grid grid-cols-3 gap-4 border-t border-[#1638A6]/12 pt-6">
+            <div>
+              <dt class="text-xs font-medium text-[#46536E]">Added Water</dt>
+              <dd class="mt-1 font-display text-xl font-semibold text-[#1638A6] sm:text-2xl">0.0%</dd>
+            </div>
+            <div>
+              <dt class="text-xs font-medium text-[#46536E]">Preservatives</dt>
+              <dd class="mt-1 font-display text-xl font-semibold text-[#1638A6] sm:text-2xl">Zero</dd>
+            </div>
+            <div>
+              <dt class="text-xs font-medium text-[#46536E]">Fresh Drops</dt>
+              <dd class="mt-1 font-display text-xl font-semibold text-[#1638A6] sm:text-2xl">Morning &amp; Eve</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Right Column: Real Studio Milk Photography + Floating Trust Callouts -->
+        <div data-hero-reveal class="reveal-item relative mx-auto w-full max-w-xl lg:col-span-6 xl:col-span-6">
+          <div class="relative rounded-[2rem] border border-[#1638A6]/15 bg-gradient-to-br from-[#EEF3FA] via-[#F6F9FE] to-[#E2EAF6] p-4 shadow-[0_24px_60px_-24px_rgba(11,31,94,0.22)] sm:p-6">
+
+            <!-- Floating Trust Callout 1: Zero Preservatives -->
+            <div class="float-callout-slow absolute -top-3 left-4 z-10 inline-flex items-center gap-2 rounded-full border border-[#1638A6]/18 bg-white px-3.5 py-2 text-xs font-semibold text-[#0B1F5E] shadow-[0_10px_25px_-10px_rgba(11,31,94,0.22)] sm:left-6 sm:text-sm">
+              <span class="flex h-5 w-5 items-center justify-center rounded-full bg-[#DCE7FB] text-[#1638A6]">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 6 9 17l-5-5" />
+                </svg>
+              </span>
+              Zero Preservatives
+            </div>
+
+            <!-- Floating Trust Callout 2: No Water Added -->
+            <div class="float-callout-delayed absolute top-1/3 -right-2 z-10 inline-flex items-center gap-2 rounded-full border border-[#1638A6]/18 bg-white px-3.5 py-2 text-xs font-semibold text-[#0B1F5E] shadow-[0_10px_25px_-10px_rgba(11,31,94,0.22)] sm:-right-4 sm:text-sm">
+              <span class="flex h-5 w-5 items-center justify-center rounded-full bg-[#FBF2DF] text-[#9A6412]">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+                </svg>
+              </span>
+              No Water Added
+            </div>
+
+            <!-- Floating Trust Callout 3: Farm-to-Door in Hours -->
+            <div class="float-callout-slow absolute -bottom-3 left-6 z-10 inline-flex items-center gap-2 rounded-full border border-[#0B1F5E] bg-[#0B1F5E] px-4 py-2 text-xs font-semibold text-white shadow-[0_12px_28px_-10px_rgba(11,31,94,0.45)] sm:left-10 sm:text-sm">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#F4C36A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+              Farm-to-Door in Hours
+            </div>
+
+            <!-- Real Studio Product Photograph -->
+            <div class="overflow-hidden rounded-[1.5rem] border border-[#1638A6]/12 bg-white">
+              <img
+                src="./assets/images/hero-fresh-milk.jpg"
+                alt="Fresh raw whole farm milk pouring smoothly from a gleaming stainless-steel dairy pitcher into a clear glass pitcher on white marble"
+                width="1200"
+                height="900"
+                fetchpriority="high"
+                class="aspect-[4/3] w-full object-cover"
+              />
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3. THE "ZERO-COMPROMISE" TRUST STRIP (ARCHITECTURAL BENTO GRID)
+         ====================================================================== -->
+    <section id="our-promise" class="border-y border-[#1638A6]/12 bg-[#EEF3FA] py-16 sm:py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+        <div class="reveal-item max-w-2xl">
+          <p class="text-xs font-bold uppercase tracking-[0.18em] text-[#2449B8]">The Zero-Compromise Standard</p>
+          <h2 class="mt-3 font-display text-3xl font-semibold tracking-tight text-[#0B1F5E] sm:text-4xl">
+            Dairy built on lab science, not guesswork.
+          </h2>
+          <p class="mt-4 text-base text-[#46536E]">
+            Most loose milk passes through multiple middlemen and sits in warm storage before reaching your kitchen. We deliver fresh milk twice daily straight from our farm network to Mirpurkhas households.
+          </p>
+        </div>
+
+        <!-- 4-Card Bento Grid -->
+        <div class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-12">
+
+          <!-- Bento Card 1 (Wide Feature) -->
+          <article class="reveal-item flex flex-col justify-between rounded-3xl border border-[#1638A6]/15 bg-white p-7 shadow-[0_12px_32px_-20px_rgba(11,31,94,0.18)] lg:col-span-7" data-delay="0.05">
+            <div class="flex items-start justify-between gap-4">
+              <div class="flex h-12 w-12 items-center justify-center rounded-2xl border border-[#1638A6]/15 bg-[#EEF3FA] text-[#1638A6]">
+                <!-- Lucide Sunrise / Clock -->
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="12 6 12 12 16 14" />
+                </svg>
+              </div>
+              <span class="rounded-full bg-[#DCE7FB] px-3 py-1 text-xs font-bold text-[#0B1F5E]">Morning &amp; Evening</span>
+            </div>
+            <div class="mt-8">
+              <h3 class="font-display text-2xl font-semibold text-[#0B1F5E]">Milked &amp; Delivered Right Away</h3>
+              <p class="mt-2.5 text-sm leading-relaxed text-[#46536E] sm:text-base">
+                Instead of sitting in storage tanks or chemical ice blocks, our milk leaves the milking parlor every morning and evening and heads straight to your Mirpurkhas doorstep within hours—naturally sweet, whole, and un-stored.
+              </p>
+            </div>
+          </article>
+
+          <!-- Bento Card 2 (Sovereign Royal Feature) -->
+          <article class="reveal-item flex flex-col justify-between rounded-3xl border border-[#0B1F5E] bg-gradient-to-br from-[#1638A6] to-[#0B1F5E] p-7 text-white shadow-[0_18px_38px_-18px_rgba(11,31,94,0.45)] lg:col-span-5" data-delay="0.1">
+            <div class="flex items-start justify-between gap-4">
+              <div class="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/20 bg-white/10 text-[#F4C36A]">
+                <!-- Lucide FlaskConical -->
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2" />
+                  <path d="M8.5 2h7" />
+                  <path d="M7 16h10" />
+                </svg>
+              </div>
+              <span class="rounded-full bg-[#D4942A] px-3 py-1 text-xs font-bold text-[#0B1F5E]">Batch-Verified</span>
+            </div>
+            <div class="mt-8">
+              <h3 class="font-display text-2xl font-semibold text-white">Lab-Tested Purity</h3>
+              <p class="mt-2.5 text-sm leading-relaxed text-[#DCE7FB] sm:text-base">
+                Every morning batch passes digital lactometer specific-gravity, SNF, butterfat, and adulteration checks—guaranteeing zero added water, urea, starch, or formalin.
+              </p>
+            </div>
+          </article>
+
+          <!-- Bento Card 3 -->
+          <article class="reveal-item flex flex-col justify-between rounded-3xl border border-[#1638A6]/15 bg-white p-7 shadow-[0_12px_32px_-20px_rgba(11,31,94,0.18)] lg:col-span-5" data-delay="0.15">
+            <div class="flex items-start justify-between gap-4">
+              <div class="flex h-12 w-12 items-center justify-center rounded-2xl border border-[#1638A6]/15 bg-[#EEF3FA] text-[#1638A6]">
+                <!-- Lucide Sprout -->
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 20h10" />
+                  <path d="M10 20c5.5-2.5.8-6.4 3-10" />
+                  <path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z" />
+                  <path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z" />
+                </svg>
+              </div>
+              <span class="rounded-full bg-[#DCE7FB] px-3 py-1 text-xs font-bold text-[#0B1F5E]">Hormone-Free</span>
+            </div>
+            <div class="mt-8">
+              <h3 class="font-display text-2xl font-semibold text-[#0B1F5E]">Ethical Local Farms</h3>
+              <p class="mt-2.5 text-sm leading-relaxed text-[#46536E] sm:text-base">
+                Sourced from vaccinated, green-fodder-fed dairy cattle across vetted Mirpurkhas-belt farms. Strictly zero oxytocin injections or synthetic milk-boosting hormones.
+              </p>
+            </div>
+          </article>
+
+          <!-- Bento Card 4 (Wide Feature) -->
+          <article class="reveal-item flex flex-col justify-between rounded-3xl border border-[#1638A6]/15 bg-white p-7 shadow-[0_12px_32px_-20px_rgba(11,31,94,0.18)] lg:col-span-7" data-delay="0.2">
+            <div class="flex items-start justify-between gap-4">
+              <div class="flex h-12 w-12 items-center justify-center rounded-2xl border border-[#1638A6]/15 bg-[#EEF3FA] text-[#1638A6]">
+                <!-- Lucide Droplets -->
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z" />
+                  <path d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97" />
+                </svg>
+              </div>
+              <span class="rounded-full bg-[#FBF2DF] px-3 py-1 text-xs font-bold text-[#0B1F5E]">Zero Plastic Contact</span>
+            </div>
+            <div class="mt-8">
+              <h3 class="font-display text-2xl font-semibold text-[#0B1F5E]">Direct Food-Grade Steel Pour</h3>
+              <p class="mt-2.5 text-sm leading-relaxed text-[#46536E] sm:text-base">
+                Transported in steam-cleaned, food-grade stainless-steel dairy cans and poured directly into your own clean kitchen vessel at your gate—so warm milk never touches cheap plastic bags.
+              </p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4. PRODUCT SHOWCASE (2 CORE PRODUCTS + 3-ITEM COMING SOON STRIP)
+         ====================================================================== -->
+    <section id="products" class="py-16 sm:py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+        <div class="reveal-item flex flex-col justify-between gap-4 md:flex-row md:items-end">
+          <div class="max-w-2xl">
+            <p class="text-xs font-bold uppercase tracking-[0.18em] text-[#2449B8]">Daily Dairy Essentials</p>
+            <h2 class="mt-3 font-display text-3xl font-semibold tracking-tight text-[#0B1F5E] sm:text-4xl">
+              Crafted fresh every dawn for your table.
+            </h2>
+          </div>
+          <p class="max-w-md text-sm text-[#46536E]">
+            Delivered straight from sanitized stainless-steel vessels into your kitchen container—zero middlemen, zero warehouse storage.
+          </p>
+        </div>
+
+        <!-- 2-Column Responsive Active Product Grid -->
+        <div class="mx-auto mt-12 grid max-w-5xl gap-8 lg:grid-cols-2">
+
+          <!-- PRODUCT 1: PURE FARM-FRESH MILK -->
+          <article class="reveal-item surface-card flex flex-col justify-between p-6 sm:p-7" data-delay="0.05">
+            <div>
+              <div class="overflow-hidden rounded-2xl border border-[#1638A6]/12 bg-white">
+                <img
+                  src="./assets/images/product-fresh-milk.jpg"
+                  alt="Clear glass brimming with fresh whole farm milk beside a gleaming stainless-steel dairy dolchi"
+                  width="1200"
+                  height="900"
+                  loading="lazy"
+                  class="aspect-[4/3] w-full object-cover"
+                />
+              </div>
+
+              <div class="mt-5 flex flex-wrap gap-2">
+                <span class="rounded-full bg-[#DCE7FB] px-2.5 py-1 text-[11px] font-bold text-[#0B1F5E]">Rich Malai &amp; Cream</span>
+                <span class="rounded-full bg-[#FBF2DF] px-2.5 py-1 text-[11px] font-bold text-[#0B1F5E]">Freshly Milked Daily</span>
+              </div>
+
+              <h3 class="mt-3 font-display text-2xl font-semibold text-[#0B1F5E]">Pure Farm-Fresh Milk</h3>
+              <p class="mt-2 text-sm leading-relaxed text-[#46536E]">
+                Whole, naturally creamy farm milk delivered straight after morning milking for children&rsquo;s daily glass, tea, coffee, and homemade dahi. Zero skimming, zero preservatives.
+              </p>
+
+              <!-- Size Selector -->
+              <div class="mt-5">
+                <p class="text-xs font-bold uppercase tracking-wider text-[#46536E]">Available Quantities</p>
+                <div class="mt-2 flex flex-wrap gap-2" role="group" aria-label="Pure Farm-Fresh Milk quantities">
+                  <button type="button" data-product-id="milk" data-size-btn="500 ml" aria-pressed="false" class="cursor-pointer rounded-full border border-[#1638A6]/20 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#11192E] transition-colors">500 ml</button>
+                  <button type="button" data-product-id="milk" data-size-btn="1 Litre" aria-pressed="true" class="cursor-pointer rounded-full border border-[#1638A6] bg-[#1638A6] px-3.5 py-1.5 text-xs font-semibold text-white transition-colors">1 Litre</button>
+                  <button type="button" data-product-id="milk" data-size-btn="2 Litre" aria-pressed="false" class="cursor-pointer rounded-full border border-[#1638A6]/20 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#11192E] transition-colors">2 Litre</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6 border-t border-[#1638A6]/12 pt-4">
+              <!-- Nutrition & Purity Specs Accordion -->
+              <button
+                type="button"
+                data-spec-toggle
+                aria-expanded="false"
+                aria-controls="spec-milk"
+                class="flex w-full cursor-pointer items-center justify-between py-1.5 text-left text-xs font-bold uppercase tracking-wider text-[#0B1F5E]"
+              >
+                <span>View Nutrition &amp; Purity Specs</span>
+                <svg class="accordion-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </button>
+
+              <div id="spec-milk" class="accordion-panel">
+                <div class="accordion-inner">
+                  <dl class="mt-2 space-y-1.5 rounded-2xl bg-white p-3.5 text-xs text-[#11192E]">
+                    <div class="flex justify-between border-b border-[#1638A6]/10 pb-1">
+                      <dt class="text-[#46536E]">Natural Butterfat</dt>
+                      <dd class="font-bold">5.5% – 6.5% (Whole)</dd>
+                    </div>
+                    <div class="flex justify-between border-b border-[#1638A6]/10 pb-1">
+                      <dt class="text-[#46536E]">Protein / 250ml</dt>
+                      <dd class="font-bold">8.4 g Natural Protein</dd>
+                    </div>
+                    <div class="flex justify-between border-b border-[#1638A6]/10 pb-1">
+                      <dt class="text-[#46536E]">Lactometer Density</dt>
+                      <dd class="font-bold">1.028 – 1.032 g/mL</dd>
+                    </div>
+                    <div class="flex justify-between">
+                      <dt class="text-[#46536E]">Delivery Method</dt>
+                      <dd class="font-bold">Direct Steel Can Pour</dd>
+                    </div>
+                  </dl>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                data-open-order-product="milk"
+                class="mt-4 flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#1638A6] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#0B1F5E]"
+              >
+                <span>Order via WhatsApp</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- PRODUCT 2: ARTISANAL SET YOGURT / DAHI -->
+          <article class="reveal-item surface-card flex flex-col justify-between p-6 sm:p-7" data-delay="0.12">
+            <div>
+              <div class="overflow-hidden rounded-2xl border border-[#1638A6]/12 bg-white">
+                <img
+                  src="./assets/images/product-yogurt.jpg"
+                  alt="Thick, creamy artisanal set yogurt dahi with rich golden malai top in a handcrafted ceramic bowl"
+                  width="1200"
+                  height="900"
+                  loading="lazy"
+                  class="aspect-[4/3] w-full object-cover"
+                />
+              </div>
+
+              <div class="mt-5 flex flex-wrap gap-2">
+                <span class="rounded-full bg-[#DCE7FB] px-2.5 py-1 text-[11px] font-bold text-[#0B1F5E]">Live Probiotics</span>
+                <span class="rounded-full bg-[#FBF2DF] px-2.5 py-1 text-[11px] font-bold text-[#0B1F5E]">Thick Creamy Set</span>
+              </div>
+
+              <h3 class="mt-3 font-display text-2xl font-semibold text-[#0B1F5E]">Artisanal Set Yogurt / Dahi</h3>
+              <p class="mt-2 text-sm leading-relaxed text-[#46536E]">
+                Slow-cultured overnight from our whole morning milk—firm, spoonable, zero starch thickeners, and naturally sweet with rich malai on top.
+              </p>
+
+              <!-- Size Selector -->
+              <div class="mt-5">
+                <p class="text-xs font-bold uppercase tracking-wider text-[#46536E]">Available Quantities</p>
+                <div class="mt-2 flex flex-wrap gap-2" role="group" aria-label="Artisanal Set Yogurt quantities">
+                  <button type="button" data-product-id="yogurt" data-size-btn="500 g" aria-pressed="false" class="cursor-pointer rounded-full border border-[#1638A6]/20 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#11192E] transition-colors">500 g</button>
+                  <button type="button" data-product-id="yogurt" data-size-btn="1 kg" aria-pressed="true" class="cursor-pointer rounded-full border border-[#1638A6] bg-[#1638A6] px-3.5 py-1.5 text-xs font-semibold text-white transition-colors">1 kg</button>
+                  <button type="button" data-product-id="yogurt" data-size-btn="2 kg" aria-pressed="false" class="cursor-pointer rounded-full border border-[#1638A6]/20 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#11192E] transition-colors">2 kg</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6 border-t border-[#1638A6]/12 pt-4">
+              <button
+                type="button"
+                data-spec-toggle
+                aria-expanded="false"
+                aria-controls="spec-yogurt"
+                class="flex w-full cursor-pointer items-center justify-between py-1.5 text-left text-xs font-bold uppercase tracking-wider text-[#0B1F5E]"
+              >
+                <span>View Nutrition &amp; Purity Specs</span>
+                <svg class="accordion-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </button>
+
+              <div id="spec-yogurt" class="accordion-panel">
+                <div class="accordion-inner">
+                  <dl class="mt-2 space-y-1.5 rounded-2xl bg-white p-3.5 text-xs text-[#11192E]">
+                    <div class="flex justify-between border-b border-[#1638A6]/10 pb-1">
+                      <dt class="text-[#46536E]">Culture Method</dt>
+                      <dd class="font-bold">10-Hr Slow Fermentation</dd>
+                    </div>
+                    <div class="flex justify-between border-b border-[#1638A6]/10 pb-1">
+                      <dt class="text-[#46536E]">Thickeners / Gelatin</dt>
+                      <dd class="font-bold">None (100% Pure Milk)</dd>
+                    </div>
+                    <div class="flex justify-between border-b border-[#1638A6]/10 pb-1">
+                      <dt class="text-[#46536E]">Gut Benefits</dt>
+                      <dd class="font-bold">Active Live Cultures</dd>
+                    </div>
+                    <div class="flex justify-between">
+                      <dt class="text-[#46536E]">Best Enjoyed</dt>
+                      <dd class="font-bold">Within 3–4 Days Refrigerated</dd>
+                    </div>
+                  </dl>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                data-open-order-product="yogurt"
+                class="mt-4 flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#1638A6] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#0B1F5E]"
+              >
+                <span>Order via WhatsApp</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- EXPANDING OUR DAIRY KITCHEN BANNER (FLAVORED MILK, CHEESE & DESI GHEE COMING SOON) -->
+        <div class="reveal-item mt-12 rounded-3xl border border-[#1638A6]/15 bg-[#EEF3FA] p-6 shadow-[0_14px_34px_-22px_rgba(11,31,94,0.2)] sm:p-8 lg:p-10">
+          <div class="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+            <div class="max-w-2xl">
+              <span class="inline-flex items-center gap-2 rounded-full border border-[#D4942A]/45 bg-[#FBF2DF] px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#0B1F5E]">
+                Coming Soon to Mirpurkhas
+              </span>
+              <h3 class="mt-4 font-display text-2xl font-semibold text-[#0B1F5E] sm:text-3xl">
+                Expanding Our Dairy Kitchen
+              </h3>
+              <p class="mt-2.5 text-sm leading-relaxed text-[#46536E] sm:text-base">
+                The same lab-verified morning milk is soon expanding into small-batch <strong class="font-semibold text-[#0B1F5E]">Flavored Milk</strong>, <strong class="font-semibold text-[#0B1F5E]">Artisanal Cheese</strong>, and traditional <strong class="font-semibold text-[#0B1F5E]">Bilona Pure Desi Ghee</strong>—crafted without artificial flavors or shortcuts.
+              </p>
+            </div>
+            <a href="#launch-waitlist" class="inline-flex shrink-0 items-center gap-2 text-sm font-bold text-[#1638A6] underline decoration-[#D4942A] decoration-2 underline-offset-4 hover:text-[#0B1F5E]">
+              <span>Get notified when they launch</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </a>
+          </div>
+
+          <!-- 3 Future Product Preview Cards with Real Studio Photography -->
+          <div class="mt-8 grid gap-5 sm:grid-cols-3">
+
+            <!-- Flavored Milk Preview -->
+            <div class="flex flex-col overflow-hidden rounded-2xl border border-[#1638A6]/15 bg-white shadow-[0_8px_22px_-16px_rgba(11,31,94,0.2)]">
+              <img
+                src="./assets/images/soon-flavored-milk.jpg"
+                alt="Freshly infused cardamom, almond, and saffron milk in a clear glass"
+                width="1200"
+                height="900"
+                loading="lazy"
+                class="aspect-[4/3] w-full object-cover"
+              />
+              <div class="p-4">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-[#2449B8]">Coming Soon</span>
+                <h4 class="mt-1 font-display text-lg font-semibold text-[#0B1F5E]">Flavored Milk</h4>
+                <p class="mt-1 text-xs leading-relaxed text-[#46536E]">Infused with real crushed cardamom, roasted almonds, and pure cocoa.</p>
+              </div>
+            </div>
+
+            <!-- Artisanal Cheese Preview -->
+            <div class="flex flex-col overflow-hidden rounded-2xl border border-[#1638A6]/15 bg-white shadow-[0_8px_22px_-16px_rgba(11,31,94,0.2)]">
+              <img
+                src="./assets/images/soon-cheese.jpg"
+                alt="Artisanal farmstead cheese and fresh paneer blocks on white marble"
+                width="1200"
+                height="900"
+                loading="lazy"
+                class="aspect-[4/3] w-full object-cover"
+              />
+              <div class="p-4">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-[#2449B8]">Coming Soon</span>
+                <h4 class="mt-1 font-display text-lg font-semibold text-[#0B1F5E]">Artisanal Cheese</h4>
+                <p class="mt-1 text-xs leading-relaxed text-[#46536E]">Fresh farmstead paneer &amp; aged cheddar blocks from whole milk.</p>
+              </div>
+            </div>
+
+            <!-- Pure Desi Ghee Preview -->
+            <div class="flex flex-col overflow-hidden rounded-2xl border border-[#1638A6]/15 bg-white shadow-[0_8px_22px_-16px_rgba(11,31,94,0.2)]">
+              <img
+                src="./assets/images/soon-ghee.jpg"
+                alt="Luminous golden danedar pure bilona desi ghee in a clear glass bowl"
+                width="1200"
+                height="900"
+                loading="lazy"
+                class="aspect-[4/3] w-full object-cover"
+              />
+              <div class="p-4">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-[#2449B8]">Coming Soon</span>
+                <h4 class="mt-1 font-display text-lg font-semibold text-[#0B1F5E]">Pure Desi Ghee</h4>
+                <p class="mt-1 text-xs leading-relaxed text-[#46536E]">Slow-churned <em>danedar</em> bilona ghee with rich golden aroma.</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         5. FROM FARM TO YOUR DOORSTEP IN MIRPURKHAS (PROCESS TIMELINE)
+         ====================================================================== -->
+    <section id="quality-standards" class="border-y border-[#1638A6]/12 bg-[#EEF3FA] py-16 sm:py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+        <div class="reveal-item mx-auto max-w-2xl text-center">
+          <p class="text-xs font-bold uppercase tracking-[0.18em] text-[#2449B8]">Direct Farm-to-Door Journey</p>
+          <h2 class="mt-3 font-display text-3xl font-semibold tracking-tight text-[#0B1F5E] sm:text-4xl">
+            From farm to your doorstep in Mirpurkhas.
+          </h2>
+          <p class="mt-4 text-base text-[#46536E]">
+            Every morning and evening delivery follows one disciplined routine—from the milking parlor straight to your kitchen vessel within hours.
+          </p>
+        </div>
+
+        <!-- Scrubbed Progress Bar & 4 Interactive Steps -->
+        <div id="timeline-track-wrapper" class="relative mt-14">
+
+          <!-- Desktop Horizontal Progress Rail -->
+          <div aria-hidden="true" class="mx-auto mb-8 hidden h-1 max-w-5xl overflow-hidden rounded-full bg-[#1638A6]/15 lg:block">
+            <div id="timeline-progress-line" class="h-full w-full origin-left bg-[#1638A6]" style="transform: scaleX(0.25);"></div>
+          </div>
+
+          <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+
+            <!-- Step 01 -->
+            <article data-timeline-step="0" tabindex="0" class="timeline-step-card is-active reveal-item cursor-pointer rounded-3xl border border-[#1638A6]/15 bg-white p-6" data-delay="0.05">
+              <div class="flex items-center justify-between">
+                <span class="step-index-badge inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#EEF3FA] font-display text-sm font-bold text-[#0B1F5E] transition-colors">01</span>
+                <span class="rounded-full bg-[#FBF2DF] px-3 py-1 text-xs font-bold text-[#0B1F5E]">4 AM &amp; 4 PM</span>
+              </div>
+              <h3 class="mt-5 font-display text-xl font-semibold text-[#0B1F5E]">Twice-Daily Milking</h3>
+              <p class="mt-2.5 text-sm leading-relaxed text-[#46536E]">
+                Clean parlor milking from healthy, green-fodder-fed cattle on partner farms surrounding Mirpurkhas. Zero oxytocin or artificial stimulants.
+              </p>
+            </article>
+
+            <!-- Step 02 -->
+            <article data-timeline-step="1" tabindex="0" class="timeline-step-card reveal-item cursor-pointer rounded-3xl border border-[#1638A6]/15 bg-white p-6" data-delay="0.1">
+              <div class="flex items-center justify-between">
+                <span class="step-index-badge inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#EEF3FA] font-display text-sm font-bold text-[#0B1F5E] transition-colors">02</span>
+                <span class="rounded-full bg-[#FBF2DF] px-3 py-1 text-xs font-bold text-[#0B1F5E]">Instant Check</span>
+              </div>
+              <h3 class="mt-5 font-display text-xl font-semibold text-[#0B1F5E]">Lactometer &amp; Purity Check</h3>
+              <p class="mt-2.5 text-sm leading-relaxed text-[#46536E]">
+                Digital lactometer, butterfat, SNF, and adulteration strips clear every single batch right at collection before dispatch.
+              </p>
+            </article>
+
+            <!-- Step 03 -->
+            <article data-timeline-step="2" tabindex="0" class="timeline-step-card reveal-item cursor-pointer rounded-3xl border border-[#1638A6]/15 bg-white p-6" data-delay="0.15">
+              <div class="flex items-center justify-between">
+                <span class="step-index-badge inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#EEF3FA] font-display text-sm font-bold text-[#0B1F5E] transition-colors">03</span>
+                <span class="rounded-full bg-[#FBF2DF] px-3 py-1 text-xs font-bold text-[#0B1F5E]">Zero Storage</span>
+              </div>
+              <h3 class="mt-5 font-display text-xl font-semibold text-[#0B1F5E]">Sanitized Steel Can Dispatch</h3>
+              <p class="mt-2.5 text-sm leading-relaxed text-[#46536E]">
+                Transferred into steam-cleaned, food-grade stainless-steel cans for immediate dispatch—zero storage tanks, zero middlemen.
+              </p>
+            </article>
+
+            <!-- Step 04 -->
+            <article data-timeline-step="3" tabindex="0" class="timeline-step-card reveal-item cursor-pointer rounded-3xl border border-[#1638A6]/15 bg-white p-6" data-delay="0.2">
+              <div class="flex items-center justify-between">
+                <span class="step-index-badge inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#EEF3FA] font-display text-sm font-bold text-[#0B1F5E] transition-colors">04</span>
+                <span class="rounded-full bg-[#FBF2DF] px-3 py-1 text-xs font-bold text-[#0B1F5E]">AM &amp; PM Drops</span>
+              </div>
+              <h3 class="mt-5 font-display text-xl font-semibold text-[#0B1F5E]">Direct Doorstep Pour</h3>
+              <p class="mt-2.5 text-sm leading-relaxed text-[#46536E]">
+                Riders deliver straight to your gate across Mirpurkhas in both morning (6:30–8:30 AM) and evening (5:30–7:30 PM) slots.
+              </p>
+            </article>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         6. MIRPURKHAS COVERAGE & INTERACTIVE ORDER ESTIMATOR
+         ====================================================================== -->
+    <section id="mirpurkhas-delivery" class="py-16 sm:py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+        <div class="reveal-item max-w-2xl">
+          <p class="text-xs font-bold uppercase tracking-[0.18em] text-[#2449B8]">Hyper-Local Route Checker</p>
+          <h2 class="mt-3 font-display text-3xl font-semibold tracking-tight text-[#0B1F5E] sm:text-4xl">
+            Check your Mirpurkhas neighborhood &amp; build your order.
+          </h2>
+          <p class="mt-4 text-base text-[#46536E]">
+            No complicated checkout forms. Pick your colony, set your daily quantity, and send your pre-formatted order straight to our Mirpurkhas dispatch desk on WhatsApp.
+          </p>
+        </div>
+
+        <div class="reveal-item mt-10 grid gap-8 lg:grid-cols-12">
+
+          <!-- Left Column: Interactive Controls -->
+          <div class="surface-card space-y-6 p-6 sm:p-8 lg:col-span-7">
+
+            <!-- 1. Neighborhood Selector -->
+            <div>
+              <label for="estimator-zone" class="block text-xs font-bold uppercase tracking-wider text-[#0B1F5E]">
+                1. Select Your Mirpurkhas Neighborhood / Colony
+              </label>
+              <select
+                id="estimator-zone"
+                class="mt-2 w-full rounded-2xl border border-[#1638A6]/20 bg-white px-4 py-3 text-sm font-semibold text-[#11192E] focus:border-[#1638A6] focus:outline-none"
+              >
+                <option value="satellite-town">Satellite Town (Blocks A–D)</option>
+                <option value="hirabad">Hirabad</option>
+                <option value="mirwah-road">Mirwah Road &amp; Housing Societies</option>
+                <option value="bagh-e-basheer">Bagh-e-Basheer</option>
+                <option value="umerkot-road">Umerkot Road</option>
+                <option value="gharibabad">Gharibabad</option>
+                <option value="bhurgari-colony">Bhurgari Colony</option>
+                <option value="other-mirpurkhas">Other Mirpurkhas Area (Tando Jan Rd / Gulistan-e-Baldia)</option>
+              </select>
+
+              <!-- Quick-Select Colony Chips -->
+              <div class="mt-3 flex flex-wrap gap-2" role="group" aria-label="Quick select Mirpurkhas colonies">
+                <button type="button" data-zone-chip="satellite-town" aria-pressed="true" class="cursor-pointer rounded-full border border-[#1638A6] bg-[#1638A6] px-3 py-1 text-xs font-semibold text-white transition-colors">Satellite Town</button>
+                <button type="button" data-zone-chip="hirabad" aria-pressed="false" class="cursor-pointer rounded-full border border-[#1638A6]/20 bg-white px-3 py-1 text-xs font-semibold text-[#11192E] transition-colors">Hirabad</button>
+                <button type="button" data-zone-chip="mirwah-road" aria-pressed="false" class="cursor-pointer rounded-full border border-[#1638A6]/20 bg-white px-3 py-1 text-xs font-semibold text-[#11192E] transition-colors">Mirwah Road</button>
+                <button type="button" data-zone-chip="bagh-e-basheer" aria-pressed="false" class="cursor-pointer rounded-full border border-[#1638A6]/20 bg-white px-3 py-1 text-xs font-semibold text-[#11192E] transition-colors">Bagh-e-Basheer</button>
+                <button type="button" data-zone-chip="umerkot-road" aria-pressed="false" class="cursor-pointer rounded-full border border-[#1638A6]/20 bg-white px-3 py-1 text-xs font-semibold text-[#11192E] transition-colors">Umerkot Road</button>
+                <button type="button" data-zone-chip="gharibabad" aria-pressed="false" class="cursor-pointer rounded-full border border-[#1638A6]/20 bg-white px-3 py-1 text-xs font-semibold text-[#11192E] transition-colors">Gharibabad</button>
+                <button type="button" data-zone-chip="bhurgari-colony" aria-pressed="false" class="cursor-pointer rounded-full border border-[#1638A6]/20 bg-white px-3 py-1 text-xs font-semibold text-[#11192E] transition-colors">Bhurgari Colony</button>
+              </div>
+
+              <!-- Live Route Coverage Card -->
+              <div aria-live="polite" class="mt-4 rounded-2xl border border-[#2449B8]/25 bg-white p-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span id="zone-status-pill" class="inline-flex items-center gap-1.5 rounded-full bg-[#DCE7FB] px-3 py-1 text-xs font-bold text-[#0B1F5E]">
+                    Active Daily Route &bull; MK-01
+                  </span>
+                  <span class="text-xs font-medium text-[#46536E]">Direct Morning Pour</span>
+                </div>
+                <div class="mt-3 grid gap-2 text-xs sm:grid-cols-2">
+                  <div class="rounded-xl bg-[#EEF3FA] px-3 py-2">
+                    <span class="block text-[#46536E]">Morning Window</span>
+                    <strong id="zone-morning-window" class="font-semibold text-[#0B1F5E]">6:15 AM – 7:30 AM</strong>
+                  </div>
+                  <div class="rounded-xl bg-[#EEF3FA] px-3 py-2">
+                    <span class="block text-[#46536E]">Evening Window</span>
+                    <strong id="zone-evening-window" class="font-semibold text-[#0B1F5E]">5:30 PM – 6:45 PM</strong>
+                  </div>
+                </div>
+                <p id="zone-route-note" class="mt-2.5 text-xs text-[#46536E]">
+                  Direct morning dispatch from our Mirpurkhas farm collection route.
+                </p>
+              </div>
+            </div>
+
+            <!-- 2. Plan Type & Delivery Slot -->
+            <div class="grid gap-5 sm:grid-cols-2">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-[#0B1F5E]">2. Delivery Plan</p>
+                <div class="mt-2 flex flex-col gap-2" role="group" aria-label="Select delivery plan">
+                  <button type="button" data-plan-type="Daily Morning Subscription" aria-pressed="true" class="cursor-pointer rounded-xl border border-[#1638A6]/20 bg-[#1638A6] px-3.5 py-2 text-left text-xs font-semibold text-white transition-colors">Daily Subscription (Pause Anytime)</button>
+                  <button type="button" data-plan-type="3-Day Purity Trial" aria-pressed="false" class="cursor-pointer rounded-xl border border-[#1638A6]/20 bg-white px-3.5 py-2 text-left text-xs font-semibold text-[#11192E] transition-colors">3-Day Purity Trial</button>
+                  <button type="button" data-plan-type="One-Time Order" aria-pressed="false" class="cursor-pointer rounded-xl border border-[#1638A6]/20 bg-white px-3.5 py-2 text-left text-xs font-semibold text-[#11192E] transition-colors">One-Time Order</button>
+                </div>
+              </div>
+
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-[#0B1F5E]">3. Preferred Time Slot</p>
+                <div class="mt-2 flex flex-col gap-2" role="group" aria-label="Select preferred delivery slot">
+                  <button type="button" data-delivery-slot="Morning (6:30 AM – 8:30 AM)" aria-pressed="true" class="cursor-pointer rounded-xl border border-[#1638A6]/20 bg-[#1638A6] px-3.5 py-2 text-left text-xs font-semibold text-white transition-colors">Morning (6:30 AM – 8:30 AM)</button>
+                  <button type="button" data-delivery-slot="Evening (5:30 PM – 7:30 PM)" aria-pressed="false" class="cursor-pointer rounded-xl border border-[#1638A6]/20 bg-white px-3.5 py-2 text-left text-xs font-semibold text-[#11192E] transition-colors">Evening (5:30 PM – 7:30 PM)</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3. Daily Milk Quantity & Optional Dairy Add-Ons -->
+            <div class="grid gap-5 sm:grid-cols-2">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-[#0B1F5E]">4. Pure Fresh Milk Quantity</p>
+                <div class="mt-2 flex items-center justify-between rounded-2xl border border-[#1638A6]/20 bg-white px-3 py-2">
+                  <button id="milk-qty-minus" type="button" aria-label="Decrease milk quantity by 0.5 litres" class="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-[#EEF3FA] text-lg font-bold text-[#0B1F5E] hover:bg-[#DCE7FB]">&minus;</button>
+                  <span id="milk-qty-display" class="font-display text-xl font-semibold text-[#0B1F5E]">1.5 L</span>
+                  <button id="milk-qty-plus" type="button" aria-label="Increase milk quantity by 0.5 litres" class="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-[#EEF3FA] text-lg font-bold text-[#0B1F5E] hover:bg-[#DCE7FB]">+</button>
+                </div>
+              </div>
+
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-[#0B1F5E]">5. Optional Add-On</p>
+                <div class="mt-2 space-y-2">
+                  <label class="flex cursor-pointer items-center gap-2.5 rounded-xl border border-[#1638A6]/15 bg-white px-3 py-2.5 text-xs font-semibold text-[#11192E]">
+                    <input id="addon-yogurt" type="checkbox" class="h-4 w-4 accent-[#1638A6]" />
+                    <span>+ Fresh Set Yogurt (1 kg)</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4. Optional Street / House Note -->
+            <div>
+              <label for="estimator-address" class="block text-xs font-bold uppercase tracking-wider text-[#0B1F5E]">
+                6. House / Street Landmark (Optional)
+              </label>
+              <input
+                id="estimator-address"
+                type="text"
+                placeholder="e.g., House 14, Block B, near Bilal Masjid"
+                class="mt-2 w-full rounded-2xl border border-[#1638A6]/20 bg-white px-4 py-3 text-sm text-[#11192E] placeholder:text-[#46536E]/75 focus:border-[#1638A6] focus:outline-none"
+              />
+            </div>
+
+          </div>
+
+          <!-- Right Column: Live Formatted WhatsApp Preview Card -->
+          <div class="flex flex-col justify-between rounded-3xl border border-[#0B1F5E] bg-gradient-to-br from-[#1638A6] to-[#0B1F5E] p-6 text-white shadow-[0_22px_50px_-20px_rgba(11,31,94,0.5)] sm:p-8 lg:col-span-5">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-[#F4C36A]">
+                  <span class="h-2 w-2 rounded-full bg-[#F4C36A]" aria-hidden="true"></span>
+                  Instant WhatsApp Dispatch
+                </span>
+                <span id="preview-route-badge" class="rounded-full border border-white/25 px-2.5 py-0.5 text-[11px] font-medium text-[#DCE7FB]">MK-01 &bull; 6:15 AM – 7:30 AM</span>
+              </div>
+
+              <h3 class="mt-3 font-display text-2xl font-semibold text-white">Your Formatted Order</h3>
+              <p class="mt-1 text-xs text-[#DCE7FB]">Review your pre-filled message below. You can adjust anything once WhatsApp opens.</p>
+
+              <pre id="whatsapp-preview-text" class="mt-5 whitespace-pre-wrap rounded-2xl border border-white/15 bg-[#081647]/80 p-4 font-sans text-xs leading-relaxed text-white/95 sm:text-[13px]"></pre>
+            </div>
+
+            <div class="mt-6 space-y-3">
+              <a
+                id="estimator-whatsapp-btn"
+                href="https://wa.me/923000000000"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex w-full items-center justify-center gap-2.5 rounded-full bg-[#D4942A] px-6 py-3.5 text-sm font-bold text-[#0B1F5E] transition-colors hover:bg-[#E3A73F]"
+              >
+                <!-- Lucide MessageCircle -->
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+                </svg>
+                <span>Send Order on WhatsApp</span>
+              </a>
+
+              <button
+                id="estimator-copy-btn"
+                type="button"
+                class="flex w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-white/30 bg-transparent px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-white/10"
+              >
+                <span>Copy Message Text</span>
+              </button>
+
+              <p id="estimator-copy-feedback" aria-live="polite" class="h-4 text-center text-xs font-medium text-[#DCE7FB] opacity-0 transition-opacity"></p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         7. HEALTH & NUTRITION FAQ ACCORDION
+         ====================================================================== -->
+    <section id="faq" class="border-t border-[#1638A6]/12 bg-[#EEF3FA] py-16 sm:py-24">
+      <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+
+        <div class="reveal-item text-center">
+          <p class="text-xs font-bold uppercase tracking-[0.18em] text-[#2449B8]">Honest Answers</p>
+          <h2 class="mt-3 font-display text-3xl font-semibold tracking-tight text-[#0B1F5E] sm:text-4xl">
+            Questions from Mirpurkhas families.
+          </h2>
+        </div>
+
+        <div class="reveal-item mt-10 space-y-3">
+
+          <!-- FAQ 1 -->
+          <div class="rounded-2xl border border-[#1638A6]/15 bg-white px-5 py-4 sm:px-6">
+            <button type="button" data-faq-trigger aria-expanded="true" aria-controls="faq-panel-1" class="flex w-full cursor-pointer items-center justify-between gap-4 text-left">
+              <span class="font-display text-lg font-semibold text-[#0B1F5E]">Should we boil your fresh milk before drinking?</span>
+              <svg class="accordion-chevron shrink-0 text-[#1638A6]" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+            <div id="faq-panel-1" class="accordion-panel is-open">
+              <div class="accordion-inner">
+                <p class="pt-3 text-sm leading-relaxed text-[#46536E]">
+                  Yes—because our milk is raw, un-processed whole farm milk delivered right after morning milking without chemical preservatives, we recommend bringing it to a gentle simmer once on low-medium flame. Once cooled, refrigerate promptly; you&rsquo;ll see a rich, natural layer of <em>malai</em> form on top.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 2 -->
+          <div class="rounded-2xl border border-[#1638A6]/15 bg-white px-5 py-4 sm:px-6">
+            <button type="button" data-faq-trigger aria-expanded="false" aria-controls="faq-panel-2" class="flex w-full cursor-pointer items-center justify-between gap-4 text-left">
+              <span class="font-display text-lg font-semibold text-[#0B1F5E]">How long does pure milk stay fresh in the refrigerator?</span>
+              <svg class="accordion-chevron shrink-0 text-[#1638A6]" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+            <div id="faq-panel-2" class="accordion-panel">
+              <div class="accordion-inner">
+                <p class="pt-3 text-sm leading-relaxed text-[#46536E]">
+                  Once boiled and cooled, pure milk stays fresh for 36–48 hours when stored on the coldest back shelf of your refrigerator (not the door). Real milk without formalin or caustic soda naturally sours if left warm—that is a hallmark of genuine purity.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 3 -->
+          <div class="rounded-2xl border border-[#1638A6]/15 bg-white px-5 py-4 sm:px-6">
+            <button type="button" data-faq-trigger aria-expanded="false" aria-controls="faq-panel-3" class="flex w-full cursor-pointer items-center justify-between gap-4 text-left">
+              <span class="font-display text-lg font-semibold text-[#0B1F5E]">How do you guarantee zero water, detergent, or urea adulteration?</span>
+              <svg class="accordion-chevron shrink-0 text-[#1638A6]" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+            <div id="faq-panel-3" class="accordion-panel">
+              <div class="accordion-inner">
+                <p class="pt-3 text-sm leading-relaxed text-[#46536E]">
+                  Every morning batch is tested before dispatch using a calibrated lactometer (density 1.028–1.032), butterfat analyzer, SNF check, and chemical adulteration reagent strips. We also encourage families to test our milk at home with a lactometer anytime—if any delivery ever falls short, it is replaced free of charge.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 4 -->
+          <div class="rounded-2xl border border-[#1638A6]/15 bg-white px-5 py-4 sm:px-6">
+            <button type="button" data-faq-trigger aria-expanded="false" aria-controls="faq-panel-4" class="flex w-full cursor-pointer items-center justify-between gap-4 text-left">
+              <span class="font-display text-lg font-semibold text-[#0B1F5E]">How is milk delivered cleanly straight from the farm?</span>
+              <svg class="accordion-chevron shrink-0 text-[#1638A6]" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+            <div id="faq-panel-4" class="accordion-panel">
+              <div class="accordion-inner">
+                <p class="pt-3 text-sm leading-relaxed text-[#46536E]">
+                  Your morning milk travels in steam-sanitized, food-grade stainless-steel dairy cans and is poured cleanly straight into your own washed kitchen vessel at your doorstep—preserving natural taste and farm-fresh purity.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 5 -->
+          <div class="rounded-2xl border border-[#1638A6]/15 bg-white px-5 py-4 sm:px-6">
+            <button type="button" data-faq-trigger aria-expanded="false" aria-controls="faq-panel-5" class="flex w-full cursor-pointer items-center justify-between gap-4 text-left">
+              <span class="font-display text-lg font-semibold text-[#0B1F5E]">Can I pause or change my daily milk quantity when travelling?</span>
+              <svg class="accordion-chevron shrink-0 text-[#1638A6]" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+            <div id="faq-panel-5" class="accordion-panel">
+              <div class="accordion-inner">
+                <p class="pt-3 text-sm leading-relaxed text-[#46536E]">
+                  Yes—no lock-in contracts. Simply send a WhatsApp message before 9:00 PM to pause tomorrow&rsquo;s drop, add extra litres for guests, or include fresh dahi for the weekend.
+                </p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       8. BILLION-DOLLAR FOOTER (SOVEREIGN ROYAL NAVY)
+       ======================================================================== -->
+  <footer id="launch-waitlist" class="bg-[#0B1F5E] pt-16 pb-10 text-white">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+      <div class="grid gap-12 border-b border-white/15 pb-12 lg:grid-cols-12">
+
+        <!-- Brand Column + Footer Logo & Purity Slogan -->
+        <div class="lg:col-span-4">
+          <div id="footer-brand-logo-slot" class="brand-logo-slot">
+            <img
+              src="./assets/images/khasmilk-logo.png"
+              alt="KHASMILK"
+              width="300"
+              height="42"
+              class="h-[24px] w-auto brightness-0 invert"
+            />
+            <span class="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#F4C36A]">Pure. Healthy. Khas.</span>
+          </div>
+
+          <p class="mt-5 max-w-sm text-sm leading-relaxed text-[#DCE7FB]">
+            Restoring trust to everyday dairy in Mirpurkhas—starting with freshly milked, lab-verified whole milk and growing into pure set yogurt, flavored milk, artisanal cheese, and bilona desi ghee.
+          </p>
+
+          <!-- Social Media Handles -->
+          <div class="mt-6 flex items-center gap-3" aria-label="Social Media Channels">
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Follow us on Instagram" class="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 text-white transition-colors hover:border-[#D4942A] hover:bg-[#D4942A] hover:text-[#0B1F5E]">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+              </svg>
+            </a>
+            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Follow us on Facebook" class="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 text-white transition-colors hover:border-[#D4942A] hover:bg-[#D4942A] hover:text-[#0B1F5E]">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+              </svg>
+            </a>
+            <a href="https://wa.me/923000000000" target="_blank" rel="noopener noreferrer" aria-label="Message us on WhatsApp" class="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 text-white transition-colors hover:border-[#D4942A] hover:bg-[#D4942A] hover:text-[#0B1F5E]">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+              </svg>
+            </a>
+            <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" aria-label="Follow us on TikTok" class="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 text-white transition-colors hover:border-[#D4942A] hover:bg-[#D4942A] hover:text-[#0B1F5E]">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5" />
+              </svg>
+            </a>
+            <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="Watch our farm stories on YouTube" class="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 text-white transition-colors hover:border-[#D4942A] hover:bg-[#D4942A] hover:text-[#0B1F5E]">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17" />
+                <path d="m10 15 5-3-5-3v6Z" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Navigation -->
+        <div class="lg:col-span-2">
+          <h3 class="font-display text-base font-semibold text-white">Explore</h3>
+          <ul class="mt-4 space-y-2.5 text-sm text-[#DCE7FB]">
+            <li><a href="#our-promise" class="transition-colors hover:text-[#F4C36A]">Our Promise</a></li>
+            <li><a href="#products" class="transition-colors hover:text-[#F4C36A]">Daily Products</a></li>
+            <li><a href="#quality-standards" class="transition-colors hover:text-[#F4C36A]">Quality Standards</a></li>
+            <li><a href="#mirpurkhas-delivery" class="transition-colors hover:text-[#F4C36A]">Mirpurkhas Zones</a></li>
+            <li><a href="#faq" class="transition-colors hover:text-[#F4C36A]">Purity FAQ</a></li>
+          </ul>
+        </div>
+
+        <!-- Customer Support & Hours -->
+        <div class="lg:col-span-3">
+          <h3 class="font-display text-base font-semibold text-white">Mirpurkhas Dispatch</h3>
+          <ul class="mt-4 space-y-2.5 text-sm text-[#DCE7FB]">
+            <li><strong class="font-semibold text-white">Support Hours:</strong> Daily, 6:00 AM – 10:00 PM</li>
+            <li><strong class="font-semibold text-white">Morning Drops:</strong> 6:30 AM – 8:30 AM</li>
+            <li><strong class="font-semibold text-white">WhatsApp Desk:</strong> +92 300 0000000</li>
+            <li><strong class="font-semibold text-white">Hub:</strong> Mirpurkhas, Sindh, Pakistan</li>
+          </ul>
+        </div>
+
+        <!-- Flavored Milk, Cheese & Ghee Waitlist Form -->
+        <div class="lg:col-span-3">
+          <h3 class="font-display text-base font-semibold text-white">Get Notified When Flavored Milk, Cheese &amp; Ghee Launch</h3>
+          <p class="mt-2 text-xs leading-relaxed text-[#DCE7FB]">
+            Be the first household in Mirpurkhas invited to our small-batch Flavored Milk, Artisanal Cheese &amp; Pure Bilona Desi Ghee drops.
+          </p>
+          <form id="waitlist-form" class="mt-4 space-y-2.5" novalidate>
+            <label for="waitlist-contact" class="sr-only">WhatsApp number or email address</label>
+            <input
+              id="waitlist-contact"
+              type="text"
+              required
+              placeholder="WhatsApp # or email"
+              class="w-full rounded-full border border-white/25 bg-[#081647] px-4 py-2.5 text-sm text-white placeholder:text-white/70 focus:border-[#D4942A] focus:outline-none"
+            />
+            <button
+              type="submit"
+              class="w-full cursor-pointer rounded-full bg-[#D4942A] px-5 py-2.5 text-sm font-bold text-[#0B1F5E] transition-colors hover:bg-[#E3A73F]"
+            >
+              Notify Me at Launch
+            </button>
+            <p id="waitlist-status" aria-live="polite" class="min-h-[1rem] text-xs"></p>
+            <a id="waitlist-whatsapp-link" href="#" target="_blank" rel="noopener noreferrer" class="hidden items-center gap-1.5 text-xs font-bold text-[#FBF2DF] underline underline-offset-4">
+              Confirm priority tasting via WhatsApp &rarr;
+            </a>
+          </form>
+        </div>
+
+      </div>
+
+      <div class="mt-8 flex flex-col items-start justify-between gap-3 text-xs text-[#DCE7FB]/80 sm:flex-row sm:items-center">
+        <p>&copy; 2026 KHASMILK. Crafted for families in Mirpurkhas, Sindh.</p>
+        <p>100% Pure Farm-Fresh Dairy &bull; Zero Preservatives &bull; Zero Adulteration</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       QUICK WHATSAPP ORDER MODAL / DRAWER
+       ======================================================================== -->
+  <div
+    id="quick-order-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="quick-order-title"
+    aria-hidden="true"
+    class="order-modal-backdrop fixed inset-0 z-[80] flex items-center justify-center bg-[#0B1F5E]/65 p-4 backdrop-blur-sm"
+  >
+    <div class="order-modal-panel relative w-full max-w-lg rounded-3xl border border-[#1638A6]/20 bg-white p-6 shadow-2xl sm:p-7">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-[0.16em] text-[#2449B8]">Mirpurkhas Doorstep Order</span>
+          <h2 id="quick-order-title" class="mt-1 font-display text-2xl font-semibold text-[#0B1F5E]">Order Fresh Dairy</h2>
+        </div>
+        <button
+          type="button"
+          data-close-modal
+          aria-label="Close order modal"
+          class="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#1638A6]/20 bg-[#EEF3FA] text-[#0B1F5E] hover:bg-[#DCE7FB]"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="mt-5 space-y-4">
+        <div>
+          <label for="modal-product" class="block text-xs font-bold uppercase tracking-wider text-[#0B1F5E]">Product</label>
+          <select id="modal-product" class="mt-1.5 w-full rounded-xl border border-[#1638A6]/20 bg-[#EEF3FA] px-3.5 py-2.5 text-sm font-semibold text-[#11192E]">
+            <option value="milk">Pure Farm-Fresh Milk (Whole Raw Milk)</option>
+            <option value="yogurt">Artisanal Set Yogurt / Dahi</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="modal-size" class="block text-xs font-bold uppercase tracking-wider text-[#0B1F5E]">Pack Size / Quantity</label>
+          <input id="modal-size" type="text" value="1 Litre" class="mt-1.5 w-full rounded-xl border border-[#1638A6]/20 bg-[#EEF3FA] px-3.5 py-2.5 text-sm font-semibold text-[#11192E]" />
+        </div>
+
+        <div class="grid gap-3 sm:grid-cols-2">
+          <div>
+            <label for="modal-slot" class="block text-xs font-bold uppercase tracking-wider text-[#0B1F5E]">Delivery Slot</label>
+            <select id="modal-slot" class="mt-1.5 w-full rounded-xl border border-[#1638A6]/20 bg-[#EEF3FA] px-3.5 py-2.5 text-sm font-semibold text-[#11192E]">
+              <option value="Morning (6:30 AM – 8:30 AM)">Morning (6:30–8:30 AM)</option>
+              <option value="Evening (5:30 PM – 7:30 PM)">Evening (5:30–7:30 PM)</option>
+            </select>
+          </div>
+          <div>
+            <label for="modal-zone" class="block text-xs font-bold uppercase tracking-wider text-[#0B1F5E]">Mirpurkhas Colony</label>
+            <select id="modal-zone" class="mt-1.5 w-full rounded-xl border border-[#1638A6]/20 bg-[#EEF3FA] px-3.5 py-2.5 text-sm font-semibold text-[#11192E]">
+              <option value="Satellite Town">Satellite Town</option>
+              <option value="Hirabad">Hirabad</option>
+              <option value="Mirwah Road">Mirwah Road</option>
+              <option value="Bagh-e-Basheer">Bagh-e-Basheer</option>
+              <option value="Umerkot Road">Umerkot Road</option>
+              <option value="Gharibabad">Gharibabad</option>
+              <option value="Bhurgari Colony">Bhurgari Colony</option>
+              <option value="Other Mirpurkhas Area">Other Mirpurkhas Area</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="modal-name" class="block text-xs font-bold uppercase tracking-wider text-[#0B1F5E]">Name / Street Note (Optional)</label>
+          <input id="modal-name" type="text" placeholder="e.g., Ahmed, Street 4 near Park" class="mt-1.5 w-full rounded-xl border border-[#1638A6]/20 bg-[#EEF3FA] px-3.5 py-2.5 text-sm text-[#11192E] placeholder:text-[#46536E]/75" />
+        </div>
+
+        <a
+          id="modal-whatsapp-submit"
+          href="https://wa.me/923000000000"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-2 flex w-full items-center justify-center gap-2 rounded-full bg-[#1638A6] px-6 py-3.5 text-sm font-bold text-white transition-colors hover:bg-[#0B1F5E]"
+        >
+          <span>Confirm via WhatsApp</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14" />
+            <path d="m12 5 7 7-7 7" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Deferred GSAP + ScrollTrigger (Progressive Enhancement; Zero Blocking) -->
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+  <script type="module" src="./assets/js/app.js"></script>
+</body>
+</html>
