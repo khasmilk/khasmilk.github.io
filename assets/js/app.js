@@ -90,7 +90,7 @@ function initProductCard(orderBuilderApi) {
 
   if (orderBtn && builderSection && orderBuilderApi) {
     orderBtn.addEventListener("click", () => {
-      orderBuilderApi.setQty(BRAND_CONFIG.minOrderKg);
+      orderBuilderApi.setQty(BRAND_CONFIG.minOrderLtr);
       builderSection.scrollIntoView({ behavior: "smooth", block: "start" });
     });
   }
@@ -120,7 +120,7 @@ function initOrderBuilder() {
 
   const state = {
     areaId: DELIVERY_AREAS[0].id,
-    qtyKg: BRAND_CONFIG.minOrderKg,
+    qtyLtr: BRAND_CONFIG.minOrderLtr,
     slot: "morning",
     plan: "daily",
     name: "",
@@ -128,7 +128,7 @@ function initOrderBuilder() {
   };
 
   function isQtyValid() {
-    return Number.isFinite(state.qtyKg) && state.qtyKg >= BRAND_CONFIG.minOrderKg;
+    return Number.isFinite(state.qtyLtr) && state.qtyLtr >= BRAND_CONFIG.minOrderLtr;
   }
 
   function setButtonGroupState(buttons, attr, activeValue) {
@@ -163,8 +163,8 @@ function initOrderBuilder() {
     const areaLabel = getAreaLabel(state.areaId);
     const slotLabel = getSlotLabel(state.slot);
     const planLabel = getPlanLabel(state.plan);
-    const qtyFormatted = formatQty(state.qtyKg);
-    const totalRs = Math.round(state.qtyKg * BRAND_CONFIG.pricePerKg);
+    const qtyFormatted = formatQty(state.qtyLtr);
+    const totalRs = Math.round(state.qtyLtr * BRAND_CONFIG.pricePerLtr);
     const nameText = state.name.trim() || "Not provided";
     const landmarkText = state.landmark.trim() || "Not provided";
 
@@ -174,8 +174,8 @@ function initOrderBuilder() {
       ``,
       `• Name: ${nameText}`,
       `• Area: ${areaLabel}`,
-      `• Quantity: ${qtyFormatted} kg`,
-      `• Total: ${qtyFormatted} kg × Rs. ${BRAND_CONFIG.pricePerKg} = Rs. ${totalRs} (Free delivery)`,
+      `• Quantity: ${qtyFormatted} Ltr`,
+      `• Total: ${qtyFormatted} Ltr × Rs. ${BRAND_CONFIG.pricePerLtr} = Rs. ${totalRs} (Free delivery)`,
       `• Time slot: ${slotLabel}`,
       `• Plan: ${planLabel}`,
       `• Landmark: ${landmarkText}`,
@@ -184,10 +184,10 @@ function initOrderBuilder() {
 
   function updateUI() {
     const valid = isQtyValid();
-    const minErrorMsg = "Minimum order is 1 kg";
+    const minErrorMsg = "Minimum order is 1 Ltr";
 
     if (qtyMinusBtn) {
-      const atMin = !valid || state.qtyKg <= BRAND_CONFIG.minOrderKg;
+      const atMin = !valid || state.qtyLtr <= BRAND_CONFIG.minOrderLtr;
       qtyMinusBtn.disabled = atMin;
       qtyMinusBtn.classList.toggle("opacity-50", atMin);
     }
@@ -217,11 +217,11 @@ function initOrderBuilder() {
       return;
     }
 
-    const qtyFormatted = formatQty(state.qtyKg);
-    const totalRs = Math.round(state.qtyKg * BRAND_CONFIG.pricePerKg);
+    const qtyFormatted = formatQty(state.qtyLtr);
+    const totalRs = Math.round(state.qtyLtr * BRAND_CONFIG.pricePerLtr);
 
     if (totalEl) {
-      totalEl.textContent = `${qtyFormatted} kg × Rs. ${BRAND_CONFIG.pricePerKg} = Rs. ${totalRs}`;
+      totalEl.textContent = `${qtyFormatted} Ltr × Rs. ${BRAND_CONFIG.pricePerLtr} = Rs. ${totalRs}`;
     }
 
     const msg = buildOrderMessage();
@@ -242,9 +242,9 @@ function initOrderBuilder() {
 
   if (qtyMinusBtn) {
     qtyMinusBtn.addEventListener("click", () => {
-      const current = Number.isFinite(state.qtyKg) ? state.qtyKg : BRAND_CONFIG.minOrderKg;
-      const next = Math.max(BRAND_CONFIG.minOrderKg, Number((current - BRAND_CONFIG.qtyStepKg).toFixed(2)));
-      state.qtyKg = next;
+      const current = Number.isFinite(state.qtyLtr) ? state.qtyLtr : BRAND_CONFIG.minOrderLtr;
+      const next = Math.max(BRAND_CONFIG.minOrderLtr, Number((current - BRAND_CONFIG.qtyStepLtr).toFixed(2)));
+      state.qtyLtr = next;
       qtyInput.value = formatQty(next);
       updateUI();
     });
@@ -252,9 +252,9 @@ function initOrderBuilder() {
 
   if (qtyPlusBtn) {
     qtyPlusBtn.addEventListener("click", () => {
-      const current = Number.isFinite(state.qtyKg) && state.qtyKg >= 0 ? state.qtyKg : 0;
-      const next = Math.max(BRAND_CONFIG.minOrderKg, Number((current + BRAND_CONFIG.qtyStepKg).toFixed(2)));
-      state.qtyKg = next;
+      const current = Number.isFinite(state.qtyLtr) && state.qtyLtr >= 0 ? state.qtyLtr : 0;
+      const next = Math.max(BRAND_CONFIG.minOrderLtr, Number((current + BRAND_CONFIG.qtyStepLtr).toFixed(2)));
+      state.qtyLtr = next;
       qtyInput.value = formatQty(next);
       updateUI();
     });
@@ -262,7 +262,7 @@ function initOrderBuilder() {
 
   qtyInput.addEventListener("input", (e) => {
     const parsed = parseFloat(e.target.value);
-    state.qtyKg = Number.isFinite(parsed) ? parsed : NaN;
+    state.qtyLtr = Number.isFinite(parsed) ? parsed : NaN;
     updateUI();
   });
 
@@ -331,8 +331,8 @@ function initOrderBuilder() {
       updateUI();
     },
     setQty: (qty) => {
-      const next = Math.max(BRAND_CONFIG.minOrderKg, qty);
-      state.qtyKg = next;
+      const next = Math.max(BRAND_CONFIG.minOrderLtr, qty);
+      state.qtyLtr = next;
       qtyInput.value = formatQty(next);
       updateUI();
     },
