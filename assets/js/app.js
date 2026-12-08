@@ -1,32 +1,12 @@
 /**
- * KhasMilk — Interactive UI, Bilingual Toggle (EN/UR), Order Builder & Waitlist
+ * KhasMilk — Interactive UI, Order Builder & Waitlist
  */
 
-import { BRAND_CONFIG, DELIVERY_AREAS, TRANSLATIONS } from "./data.js";
+import { BRAND_CONFIG, DELIVERY_AREAS } from "./data.js";
 import { initMotion } from "./motion.js";
-
-let currentLang = "en";
 
 function buildWhatsAppUrl(message) {
   return `${BRAND_CONFIG.whatsappUrl}?text=${encodeURIComponent(message)}`;
-}
-
-function getPreferredLang() {
-  try {
-    const saved = localStorage.getItem("khasmilk_lang");
-    if (saved === "ur" || saved === "en") return saved;
-  } catch {
-    // Ignore storage access restrictions
-  }
-  return "en";
-}
-
-function savePreferredLang(lang) {
-  try {
-    localStorage.setItem("khasmilk_lang", lang);
-  } catch {
-    // Ignore storage access restrictions
-  }
 }
 
 function formatQty(value) {
@@ -34,17 +14,12 @@ function formatQty(value) {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  currentLang = getPreferredLang();
-
   initHeaderBehavior();
   const orderBuilderApi = initOrderBuilder();
   initProductCard(orderBuilderApi);
   initHeroActions(orderBuilderApi);
   initFaqAccordion();
   initLaunchWaitlistForm();
-  initLanguageToggle(orderBuilderApi);
-
-  applyLanguage(currentLang, orderBuilderApi);
   initMotion();
 });
 
@@ -122,7 +97,7 @@ function initProductCard(orderBuilderApi) {
 }
 
 /* ==========================================================================
-   4. Simplified WhatsApp Order Builder (EN + UR Live Total & Validation)
+   4. Simplified WhatsApp Order Builder
    ========================================================================== */
 function initOrderBuilder() {
   const zoneSelect = document.getElementById("estimator-zone");
@@ -146,7 +121,6 @@ function initOrderBuilder() {
   const state = {
     areaId: DELIVERY_AREAS[0].id,
     qtyKg: BRAND_CONFIG.minOrderKg,
-    qtyRaw: String(BRAND_CONFIG.minOrderKg),
     slot: "morning",
     plan: "daily",
     name: "",
@@ -172,19 +146,17 @@ function initOrderBuilder() {
 
   function getAreaLabel(areaId) {
     const found = DELIVERY_AREAS.find((a) => a.id === areaId) || DELIVERY_AREAS[0];
-    return currentLang === "ur" ? found.ur : found.en;
+    return found.name;
   }
 
   function getSlotLabel(slot) {
-    const t = TRANSLATIONS[currentLang];
-    return slot === "evening" ? t.slotEvening : t.slotMorning;
+    return slot === "evening" ? BRAND_CONFIG.eveningSlot : BRAND_CONFIG.morningSlot;
   }
 
   function getPlanLabel(plan) {
-    const t = TRANSLATIONS[currentLang];
-    if (plan === "trial") return t.planTrialOption;
-    if (plan === "onetime") return t.planOneTimeOption;
-    return t.planDailyOption;
+    if (plan === "trial") return "3-day trial";
+    if (plan === "onetime") return "One-time order";
+    return "Daily delivery (pause anytime)";
   }
 
   function buildOrderMessage() {
@@ -193,23 +165,8 @@ function initOrderBuilder() {
     const planLabel = getPlanLabel(state.plan);
     const qtyFormatted = formatQty(state.qtyKg);
     const totalRs = Math.round(state.qtyKg * BRAND_CONFIG.pricePerKg);
-    const nameText = state.name.trim() || (currentLang === "ur" ? "نہیں لکھا گیا" : "Not provided");
-    const landmarkText = state.landmark.trim() || (currentLang === "ur" ? "نہیں لکھا گیا" : "Not provided");
-
-    if (currentLang === "ur") {
-      return [
-        `السلام علیکم ${BRAND_CONFIG.brandName}،`,
-        `میں میرپورخاص میں تازہ دودھ کا آرڈر دینا چاہتا/چاہتی ہوں:`,
-        ``,
-        `• نام: ${nameText}`,
-        `• علاقہ: ${areaLabel}`,
-        `• مقدار: ${qtyFormatted} کلو`,
-        `• کل رقم: ${qtyFormatted} کلو × Rs. ${BRAND_CONFIG.pricePerKg} = Rs. ${totalRs} (مفت ڈیلیوری)`,
-        `• وقت: ${slotLabel}`,
-        `• پلان: ${planLabel}`,
-        `• گھر / نشان: ${landmarkText}`,
-      ].join("\n");
-    }
+    const nameText = state.name.trim() || "Not provided";
+    const landmarkText = state.landmark.trim() || "Not provided";
 
     return [
       `Assalam-o-Alaikum ${BRAND_CONFIG.brandName},`,
@@ -226,8 +183,8 @@ function initOrderBuilder() {
   }
 
   function updateUI() {
-    const t = TRANSLATIONS[currentLang];
     const valid = isQtyValid();
+    const minErrorMsg = "Minimum order is 1 kg";
 
     if (qtyMinusBtn) {
       const atMin = !valid || state.qtyKg <= BRAND_CONFIG.minOrderKg;
@@ -236,7 +193,7 @@ function initOrderBuilder() {
     }
 
     if (qtyErrorEl) {
-      qtyErrorEl.textContent = valid ? "" : t.qtyMinError;
+      qtyErrorEl.textContent = valid ? "" : minErrorMsg;
       qtyErrorEl.classList.toggle("hidden", valid);
     }
 
@@ -248,8 +205,8 @@ function initOrderBuilder() {
     setButtonGroupState(planButtons, "planType", state.plan);
 
     if (!valid) {
-      if (totalEl) totalEl.textContent = t.qtyMinError;
-      previewEl.textContent = t.qtyMinError;
+      if (totalEl) totalEl.textContent = minErrorMsg;
+      previewEl.textContent = minErrorMsg;
       sendBtn.setAttribute("aria-disabled", "true");
       sendBtn.removeAttribute("href");
       sendBtn.classList.add("opacity-50", "cursor-not-allowed");
@@ -288,8 +245,7 @@ function initOrderBuilder() {
       const current = Number.isFinite(state.qtyKg) ? state.qtyKg : BRAND_CONFIG.minOrderKg;
       const next = Math.max(BRAND_CONFIG.minOrderKg, Number((current - BRAND_CONFIG.qtyStepKg).toFixed(2)));
       state.qtyKg = next;
-      state.qtyRaw = formatQty(next);
-      qtyInput.value = state.qtyRaw;
+      qtyInput.value = formatQty(next);
       updateUI();
     });
   }
@@ -299,14 +255,12 @@ function initOrderBuilder() {
       const current = Number.isFinite(state.qtyKg) && state.qtyKg >= 0 ? state.qtyKg : 0;
       const next = Math.max(BRAND_CONFIG.minOrderKg, Number((current + BRAND_CONFIG.qtyStepKg).toFixed(2)));
       state.qtyKg = next;
-      state.qtyRaw = formatQty(next);
-      qtyInput.value = state.qtyRaw;
+      qtyInput.value = formatQty(next);
       updateUI();
     });
   }
 
   qtyInput.addEventListener("input", (e) => {
-    state.qtyRaw = e.target.value;
     const parsed = parseFloat(e.target.value);
     state.qtyKg = Number.isFinite(parsed) ? parsed : NaN;
     updateUI();
@@ -352,17 +306,16 @@ function initOrderBuilder() {
     copyBtn.addEventListener("click", async () => {
       if (!isQtyValid()) return;
       const text = buildOrderMessage();
-      const t = TRANSLATIONS[currentLang];
       try {
         await navigator.clipboard.writeText(text);
         if (copyFeedback) {
-          copyFeedback.textContent = t.copiedFeedback;
+          copyFeedback.textContent = "Copied! Paste directly in WhatsApp.";
           copyFeedback.classList.remove("opacity-0");
           setTimeout(() => copyFeedback.classList.add("opacity-0"), 2600);
         }
       } catch {
         if (copyFeedback) {
-          copyFeedback.textContent = t.copyFallbackFeedback;
+          copyFeedback.textContent = "Select and copy the preview text above.";
           copyFeedback.classList.remove("opacity-0");
         }
       }
@@ -380,8 +333,7 @@ function initOrderBuilder() {
     setQty: (qty) => {
       const next = Math.max(BRAND_CONFIG.minOrderKg, qty);
       state.qtyKg = next;
-      state.qtyRaw = formatQty(next);
-      qtyInput.value = state.qtyRaw;
+      qtyInput.value = formatQty(next);
       updateUI();
     },
   };
@@ -426,12 +378,11 @@ function initLaunchWaitlistForm() {
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
-    const t = TRANSLATIONS[currentLang];
     const raw = input.value.trim();
     const digits = raw.replace(/\D/g, "");
 
     if (digits.length < 10 || digits.length > 15) {
-      statusEl.textContent = t.waitlistInvalid;
+      statusEl.textContent = "Please enter a valid WhatsApp number (e.g., 0340 3031199).";
       statusEl.className = "min-h-[1rem] text-xs text-[#FBF2DF]";
       input.focus();
       return;
@@ -450,84 +401,8 @@ function initLaunchWaitlistForm() {
       // Offline or blocked; status feedback still updates cleanly
     }
 
-    statusEl.textContent = t.waitlistSuccess;
+    statusEl.textContent = "Saved! We will notify you on WhatsApp as soon as new dairy items launch.";
     statusEl.className = "min-h-[1rem] text-xs text-[#DCE7FB]";
     input.value = "";
   });
-}
-
-/* ==========================================================================
-   7. English / Urdu Language Toggle (Persisted in localStorage)
-   ========================================================================== */
-function initLanguageToggle(orderBuilderApi) {
-  const toggleBtn = document.getElementById("lang-toggle");
-  if (!toggleBtn) return;
-
-  toggleBtn.addEventListener("click", () => {
-    currentLang = currentLang === "en" ? "ur" : "en";
-    savePreferredLang(currentLang);
-    applyLanguage(currentLang, orderBuilderApi);
-  });
-}
-
-function applyLanguage(lang, orderBuilderApi) {
-  const t = TRANSLATIONS[lang] || TRANSLATIONS.en;
-  const htmlEl = document.documentElement;
-
-  htmlEl.setAttribute("lang", lang);
-  htmlEl.setAttribute("dir", lang === "ur" ? "rtl" : "ltr");
-
-  document.querySelectorAll("[data-i18n]").forEach((el) => {
-    const key = el.dataset.i18n;
-    if (key && Object.prototype.hasOwnProperty.call(t, key)) {
-      el.textContent = t[key];
-    }
-  });
-
-  const nameInput = document.getElementById("estimator-name");
-  if (nameInput) nameInput.placeholder = t.stepNamePlaceholder;
-
-  const addressInput = document.getElementById("estimator-address");
-  if (addressInput) addressInput.placeholder = t.stepLandmarkPlaceholder;
-
-  const waitlistInput = document.getElementById("waitlist-contact");
-  if (waitlistInput) waitlistInput.placeholder = t.waitlistPlaceholder;
-
-  const zoneSelect = document.getElementById("estimator-zone");
-  if (zoneSelect) {
-    Array.from(zoneSelect.options).forEach((opt) => {
-      const area = DELIVERY_AREAS.find((a) => a.id === opt.value);
-      if (area) opt.textContent = lang === "ur" ? area.ur : area.en;
-    });
-  }
-
-  const areasList = document.getElementById("delivery-areas-list");
-  if (areasList) {
-    Array.from(areasList.children).forEach((li, idx) => {
-      const area = DELIVERY_AREAS[idx];
-      if (area) li.textContent = lang === "ur" ? area.ur : area.en;
-    });
-  }
-
-  const heroWa = document.getElementById("hero-whatsapp-cta");
-  if (heroWa) {
-    heroWa.href = buildWhatsAppUrl(
-      lang === "ur"
-        ? "السلام علیکم KhasMilk، میں تازہ دودھ آرڈر کرنا چاہتا/چاہتی ہوں۔"
-        : "Assalam-o-Alaikum KhasMilk, I would like to order fresh milk."
-    );
-  }
-
-  const unlistedLink = document.getElementById("unlisted-area-link");
-  if (unlistedLink) {
-    unlistedLink.href = buildWhatsAppUrl(
-      lang === "ur"
-        ? "السلام علیکم KhasMilk، میرا علاقہ فہرست میں نہیں ہے۔ کیا آپ میرے علاقے میں ڈیلیوری کرتے ہیں؟"
-        : "Assalam-o-Alaikum KhasMilk, my area is not listed. Do you deliver to my location in Mirpurkhas?"
-    );
-  }
-
-  if (orderBuilderApi) {
-    orderBuilderApi.refresh();
-  }
 }

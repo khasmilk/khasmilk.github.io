@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -21,15 +21,14 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="KhasMilk – Fresh Milk Delivered in Mirpurkhas" />
   <meta name="twitter:description" content="Fresh milk delivered daily in Mirpurkhas. Rs. 230 per kg, free delivery, minimum 1 kg." />
-  <meta name="twitter:image" content="https://khasmilk.github.io/assets/images/og-image.jpg" />
 
   <!-- Inline SVG Favicon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231638A6'/%3E%3Cpath d='M13 6h6v3l2.5 3.5V25a1.5 1.5 0 0 1-1.5 1.5h-8A1.5 1.5 0 0 1 10.5 25V12.5L13 9V6Z' fill='%23FFFFFF' stroke='%23D4942A' stroke-width='1.5'/%3E%3C/svg%3E" />
 
-  <!-- Fonts: English + Urdu -->
+  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Compiled Production Stylesheet -->
   <link rel="stylesheet" href="./assets/css/styles.css" />
@@ -79,7 +78,7 @@
 <body class="bg-white pb-20 text-[#11192E] antialiased selection:bg-[#DCE7FB] selection:text-[#0B1F5E] lg:pb-0">
 
   <!-- Skip to Content -->
-  <a href="#main-content" data-i18n="skipLink" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-full focus:bg-[#1638A6] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white">
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-full focus:bg-[#1638A6] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white">
     Skip to main content
   </a>
 
@@ -102,30 +101,21 @@
             height="42"
             class="h-[20px] w-auto sm:h-[24px]"
           />
-          <span data-i18n="slogan" class="text-[9px] font-semibold uppercase tracking-[0.14em] text-[#2449B8] whitespace-nowrap sm:text-[10px] sm:tracking-[0.16em]">Pure. Healthy. Khas.</span>
+          <span class="text-[9px] font-semibold uppercase tracking-[0.14em] text-[#2449B8] whitespace-nowrap sm:text-[10px] sm:tracking-[0.16em]">Pure. Healthy. Khas.</span>
         </div>
       </a>
 
       <!-- Desktop Navigation -->
       <nav aria-label="Primary Navigation" class="hidden items-center gap-6 lg:flex">
-        <a href="#products" data-i18n="navProducts" class="text-sm font-semibold text-[#11192E] transition-colors hover:text-[#1638A6]">Products</a>
-        <a href="#how-to-order" data-i18n="navHowToOrder" class="text-sm font-semibold text-[#11192E] transition-colors hover:text-[#1638A6]">How to Order</a>
-        <a href="#how-we-keep-it-pure" data-i18n="navPurity" class="text-sm font-semibold text-[#11192E] transition-colors hover:text-[#1638A6]">Our Checks</a>
-        <a href="#our-story" data-i18n="navStory" class="text-sm font-semibold text-[#11192E] transition-colors hover:text-[#1638A6]">Our Story</a>
-        <a href="#delivery-areas" data-i18n="navAreas" class="text-sm font-semibold text-[#11192E] transition-colors hover:text-[#1638A6]">Delivery Areas</a>
+        <a href="#products" class="text-sm font-semibold text-[#11192E] transition-colors hover:text-[#1638A6]">Products</a>
+        <a href="#how-to-order" class="text-sm font-semibold text-[#11192E] transition-colors hover:text-[#1638A6]">How to Order</a>
+        <a href="#how-we-keep-it-pure" class="text-sm font-semibold text-[#11192E] transition-colors hover:text-[#1638A6]">Our Checks</a>
+        <a href="#our-story" class="text-sm font-semibold text-[#11192E] transition-colors hover:text-[#1638A6]">Our Story</a>
+        <a href="#delivery-areas" class="text-sm font-semibold text-[#11192E] transition-colors hover:text-[#1638A6]">Delivery Areas</a>
       </nav>
 
-      <!-- Header Actions: Language Toggle, Call, Order CTA, Mobile Menu -->
+      <!-- Header Actions: Call, Order CTA, Mobile Menu -->
       <div class="flex shrink-0 items-center gap-2">
-        <button
-          id="lang-toggle"
-          type="button"
-          aria-label="Switch language between English and Urdu"
-          class="inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-full border border-[#1638A6]/20 bg-[#EEF3FA] px-3.5 text-xs font-bold text-[#0B1F5E] transition-colors hover:border-[#1638A6] hover:bg-[#DCE7FB] sm:text-sm"
-        >
-          <span data-i18n="langToggleLabel">اردو</span>
-        </button>
-
         <a
           href="tel:+923403031199"
           aria-label="Call KhasMilk on 0340 3031199"
@@ -134,14 +124,14 @@
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
           </svg>
-          <span class="urdu-keep-ltr">0340 3031199</span>
+          <span>0340 3031199</span>
         </a>
 
         <a
           href="#order-builder"
           class="hidden min-h-[44px] items-center gap-2 whitespace-nowrap rounded-full bg-[#1638A6] px-4 text-xs font-bold text-white transition-colors hover:bg-[#0B1F5E] md:inline-flex sm:px-5 sm:text-sm"
         >
-          <span data-i18n="navOrderCta">Order on WhatsApp</span>
+          <span>Order on WhatsApp</span>
         </a>
 
         <button
@@ -167,12 +157,12 @@
     <!-- Mobile Navigation Drawer -->
     <div id="mobile-nav-drawer" class="hidden border-t border-[#1638A6]/10 bg-white px-4 py-4 lg:hidden">
       <nav aria-label="Mobile Navigation" class="flex flex-col gap-1.5">
-        <a href="#products" data-i18n="navProducts" class="flex min-h-[44px] items-center rounded-xl px-3 text-sm font-semibold text-[#11192E] hover:bg-[#EEF3FA]">Products</a>
-        <a href="#how-to-order" data-i18n="navHowToOrder" class="flex min-h-[44px] items-center rounded-xl px-3 text-sm font-semibold text-[#11192E] hover:bg-[#EEF3FA]">How to Order</a>
-        <a href="#how-we-keep-it-pure" data-i18n="navPurity" class="flex min-h-[44px] items-center rounded-xl px-3 text-sm font-semibold text-[#11192E] hover:bg-[#EEF3FA]">Our Checks</a>
-        <a href="#our-story" data-i18n="navStory" class="flex min-h-[44px] items-center rounded-xl px-3 text-sm font-semibold text-[#11192E] hover:bg-[#EEF3FA]">Our Story</a>
-        <a href="#delivery-areas" data-i18n="navAreas" class="flex min-h-[44px] items-center rounded-xl px-3 text-sm font-semibold text-[#11192E] hover:bg-[#EEF3FA]">Delivery Areas</a>
-        <a href="#order-builder" data-i18n="navOrderCta" class="mt-2 flex min-h-[44px] items-center justify-center rounded-full bg-[#1638A6] px-4 text-sm font-bold text-white">Order on WhatsApp</a>
+        <a href="#products" class="flex min-h-[44px] items-center rounded-xl px-3 text-sm font-semibold text-[#11192E] hover:bg-[#EEF3FA]">Products</a>
+        <a href="#how-to-order" class="flex min-h-[44px] items-center rounded-xl px-3 text-sm font-semibold text-[#11192E] hover:bg-[#EEF3FA]">How to Order</a>
+        <a href="#how-we-keep-it-pure" class="flex min-h-[44px] items-center rounded-xl px-3 text-sm font-semibold text-[#11192E] hover:bg-[#EEF3FA]">Our Checks</a>
+        <a href="#our-story" class="flex min-h-[44px] items-center rounded-xl px-3 text-sm font-semibold text-[#11192E] hover:bg-[#EEF3FA]">Our Story</a>
+        <a href="#delivery-areas" class="flex min-h-[44px] items-center rounded-xl px-3 text-sm font-semibold text-[#11192E] hover:bg-[#EEF3FA]">Delivery Areas</a>
+        <a href="#order-builder" class="mt-2 flex min-h-[44px] items-center justify-center rounded-full bg-[#1638A6] px-4 text-sm font-bold text-white">Order on WhatsApp</a>
       </nav>
     </div>
   </header>
@@ -187,11 +177,11 @@
 
         <!-- Left Column -->
         <div class="lg:col-span-6">
-          <h1 data-hero-reveal data-i18n="heroHeadline" class="reveal-item font-display text-3xl font-semibold leading-[1.12] tracking-tight text-[#0B1F5E] sm:text-5xl lg:text-[3.35rem]">
+          <h1 data-hero-reveal class="reveal-item font-display text-3xl font-semibold leading-[1.12] tracking-tight text-[#0B1F5E] sm:text-5xl lg:text-[3.35rem]">
             Only the best milk makes it to your door.
           </h1>
 
-          <p data-hero-reveal data-i18n="heroSubheading" class="reveal-item mt-5 max-w-xl text-base leading-relaxed text-[#46536E] sm:text-lg">
+          <p data-hero-reveal class="reveal-item mt-5 max-w-xl text-base leading-relaxed text-[#46536E] sm:text-lg">
             Fresh milk from our own farm and trusted partner farms around Mirpurkhas. Checked by our team every day and delivered to your home.
           </p>
 
@@ -207,7 +197,7 @@
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
               </svg>
-              <span data-i18n="heroPrimaryCta">Order on WhatsApp</span>
+              <span>Order on WhatsApp</span>
             </a>
 
             <button
@@ -215,7 +205,7 @@
               type="button"
               class="inline-flex min-h-[48px] cursor-pointer items-center justify-center gap-2 rounded-full border border-[#1638A6]/30 bg-white px-6 py-3 text-sm font-bold text-[#0B1F5E] transition-colors hover:border-[#1638A6] hover:bg-[#EEF3FA] sm:text-base"
             >
-              <span data-i18n="heroSecondaryCta">Try 3 days</span>
+              <span>Try 3 days</span>
             </button>
 
             <a
@@ -225,32 +215,35 @@
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
               </svg>
-              <span data-i18n="heroCallLabel">Call 0340 3031199</span>
+              <span>Call 0340 3031199</span>
             </a>
           </div>
 
           <!-- Single Trust Line & Free-Replacement Guarantee -->
           <div data-hero-reveal class="reveal-item mt-7 border-t border-[#1638A6]/12 pt-5">
-            <p data-i18n="heroTrustLine" class="text-sm font-semibold text-[#0B1F5E]">
+            <p class="text-sm font-semibold text-[#0B1F5E]">
               Checked daily · Fresh milk · Delivered to your door · Pause anytime
             </p>
-            <p data-i18n="heroGuarantee" class="mt-2 text-sm text-[#46536E]">
+            <p class="mt-2 text-sm text-[#46536E]">
               If any delivery fails our check, it is replaced free of charge.
             </p>
           </div>
         </div>
 
-        <!-- Right Column: Hero Photo Slot (No repeated trust pills) -->
+        <!-- Right Column: Hero Photo Slot -->
         <div data-hero-reveal class="reveal-item relative mx-auto w-full max-w-xl lg:col-span-6">
           <div class="rounded-[1.75rem] border border-[#1638A6]/15 bg-[#EEF3FA] p-3 shadow-[0_12px_32px_-20px_rgba(11,31,94,0.2)] sm:p-5">
             <div class="overflow-hidden rounded-[1.25rem] border border-[#1638A6]/12 bg-white">
               <img
-                src="./assets/images/hero-fresh-milk.webp"
-                alt="Fresh whole milk in a clear glass pitcher"
-                width="720"
-                height="540"
+                src="./assets/images/hero-fresh-milk-800.webp"
+                srcset="./assets/images/hero-fresh-milk-480.webp 480w, ./assets/images/hero-fresh-milk-800.webp 800w, ./assets/images/hero-fresh-milk-1200.webp 1200w"
+                sizes="(max-width: 640px) 92vw, (max-width: 1024px) 576px, 536px"
+                alt="Two KhasMilk fresh milk cartons beside a clear glass pitcher of milk on a white marble board"
+                width="800"
+                height="600"
                 fetchpriority="high"
-                class="aspect-[4/3] w-full object-cover"
+                decoding="async"
+                class="aspect-[4/3] w-full object-cover object-center"
               />
             </div>
           </div>
@@ -266,8 +259,8 @@
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
         <div class="reveal-item max-w-2xl">
-          <p data-i18n="productsEyebrow" class="text-xs font-bold uppercase tracking-[0.16em] text-[#2449B8]">Fresh Daily Milk</p>
-          <h2 data-i18n="productsHeading" class="mt-2 font-display text-3xl font-semibold tracking-tight text-[#0B1F5E] sm:text-4xl">
+          <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#2449B8]">Fresh Daily Milk</p>
+          <h2 class="mt-2 font-display text-3xl font-semibold tracking-tight text-[#0B1F5E] sm:text-4xl">
             Our Milk
           </h2>
         </div>
@@ -287,37 +280,37 @@
 
           <div class="lg:col-span-7">
             <div class="flex flex-wrap gap-2">
-              <span data-i18n="productBadgeOne" class="rounded-full bg-[#DCE7FB] px-3 py-1 text-xs font-bold text-[#0B1F5E]">Farm Fresh</span>
-              <span data-i18n="productBadgeTwo" class="rounded-full bg-[#FBF2DF] px-3 py-1 text-xs font-bold text-[#0B1F5E]">Freshly milked, delivered the same day</span>
+              <span class="rounded-full bg-[#DCE7FB] px-3 py-1 text-xs font-bold text-[#0B1F5E]">Farm Fresh</span>
+              <span class="rounded-full bg-[#FBF2DF] px-3 py-1 text-xs font-bold text-[#0B1F5E]">Freshly milked, delivered the same day</span>
             </div>
 
             <div class="mt-4 flex flex-wrap items-baseline justify-between gap-2">
-              <h3 data-i18n="productTitle" class="font-display text-2xl font-semibold text-[#0B1F5E] sm:text-3xl">
+              <h3 class="font-display text-2xl font-semibold text-[#0B1F5E] sm:text-3xl">
                 Fresh Milk
               </h3>
-              <p data-i18n="productPrice" class="font-display text-2xl font-semibold text-[#1638A6]">
+              <p class="font-display text-2xl font-semibold text-[#1638A6]">
                 Rs. 230 per kg
               </p>
             </div>
 
-            <p data-i18n="productDeliveryBadge" class="mt-1.5 text-xs font-bold uppercase tracking-wider text-[#2449B8]">
+            <p class="mt-1.5 text-xs font-bold uppercase tracking-wider text-[#2449B8]">
               Free delivery · Minimum 1 kg
             </p>
 
-            <p data-i18n="productDesc" class="mt-3 text-sm leading-relaxed text-[#46536E] sm:text-base">
+            <p class="mt-3 text-sm leading-relaxed text-[#46536E] sm:text-base">
               Whole, fresh milk delivered the same day.
             </p>
 
-            <!-- Minimum Order & Storage Tip (No fixed pack sizes, no nutrition/purity spec panel) -->
+            <!-- Minimum Order & Storage Tip -->
             <div class="mt-5 grid gap-4 rounded-2xl border border-[#1638A6]/12 bg-[#EEF3FA] p-4 sm:grid-cols-2">
               <div class="flex items-center">
-                <p data-i18n="productMinOrderText" class="text-sm font-bold text-[#0B1F5E]">
+                <p class="text-sm font-bold text-[#0B1F5E]">
                   Minimum order: 1 kg.
                 </p>
               </div>
               <div>
-                <p data-i18n="productStorageLabel" class="text-xs font-bold uppercase tracking-wider text-[#0B1F5E]">Storage Tip</p>
-                <p data-i18n="productStorageValue" class="mt-1 text-xs leading-relaxed text-[#46536E] sm:text-sm">
+                <p class="text-xs font-bold uppercase tracking-wider text-[#0B1F5E]">Storage Tip</p>
+                <p class="mt-1 text-xs leading-relaxed text-[#46536E] sm:text-sm">
                   Bring to a gentle boil once, let it cool, then keep in the fridge.
                 </p>
               </div>
@@ -332,7 +325,7 @@
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
                 </svg>
-                <span data-i18n="productCta">Order on WhatsApp</span>
+                <span>Order on WhatsApp</span>
               </button>
             </div>
           </div>
@@ -342,13 +335,13 @@
         <div class="reveal-item mt-10 rounded-3xl border border-[#1638A6]/15 bg-white p-6 sm:p-8">
           <div class="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
             <div class="max-w-2xl">
-              <span data-i18n="comingSoonBadge" class="inline-flex rounded-full border border-[#D4942A]/45 bg-[#FBF2DF] px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#0B1F5E]">
+              <span class="inline-flex rounded-full border border-[#D4942A]/45 bg-[#FBF2DF] px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#0B1F5E]">
                 Coming Soon
               </span>
-              <h3 data-i18n="comingSoonHeading" class="mt-3 font-display text-2xl font-semibold text-[#0B1F5E]">
+              <h3 class="mt-3 font-display text-2xl font-semibold text-[#0B1F5E]">
                 Coming Soon from KhasMilk
               </h3>
-              <p data-i18n="comingSoonDesc" class="mt-2 text-sm leading-relaxed text-[#46536E]">
+              <p class="mt-2 text-sm leading-relaxed text-[#46536E]">
                 Fresh Yogurt (Dahi), Flavoured Milk, Cheese and Desi Ghee are on the way. Message us on WhatsApp and we will tell you the day they are ready.
               </p>
             </div>
@@ -358,7 +351,7 @@
               rel="noopener noreferrer"
               class="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-full border border-[#1638A6] px-5 py-2.5 text-sm font-bold text-[#1638A6] transition-colors hover:bg-[#1638A6] hover:text-white"
             >
-              <span data-i18n="comingSoonCta">Get notified on WhatsApp</span>
+              <span>Get notified on WhatsApp</span>
             </a>
           </div>
 
@@ -366,36 +359,36 @@
             <div class="flex flex-col overflow-hidden rounded-2xl border border-[#1638A6]/12 bg-[#EEF3FA]">
               <img src="./assets/images/product-yogurt.webp" alt="Fresh set yogurt dahi in a ceramic bowl" width="720" height="540" loading="lazy" class="aspect-[4/3] w-full object-cover" />
               <div class="p-4">
-                <span data-i18n="comingSoonBadge" class="text-[11px] font-bold uppercase tracking-wider text-[#2449B8]">Coming Soon</span>
-                <h4 data-i18n="comingSoonYogurt" class="mt-1 font-display text-lg font-semibold text-[#0B1F5E]">Fresh Yogurt (Dahi)</h4>
-                <p data-i18n="comingSoonYogurtNote" class="mt-1 text-xs leading-relaxed text-[#46536E]">Set from our fresh milk. Thick, creamy and simple.</p>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-[#2449B8]">Coming Soon</span>
+                <h4 class="mt-1 font-display text-lg font-semibold text-[#0B1F5E]">Fresh Yogurt (Dahi)</h4>
+                <p class="mt-1 text-xs leading-relaxed text-[#46536E]">Set from our fresh milk. Thick, creamy and simple.</p>
               </div>
             </div>
 
             <div class="flex flex-col overflow-hidden rounded-2xl border border-[#1638A6]/12 bg-[#EEF3FA]">
               <img src="./assets/images/soon-flavored-milk.webp" alt="Flavoured milk made with fresh whole milk" width="720" height="540" loading="lazy" class="aspect-[4/3] w-full object-cover" />
               <div class="p-4">
-                <span data-i18n="comingSoonBadge" class="text-[11px] font-bold uppercase tracking-wider text-[#2449B8]">Coming Soon</span>
-                <h4 data-i18n="comingSoonFlavoured" class="mt-1 font-display text-lg font-semibold text-[#0B1F5E]">Flavoured Milk</h4>
-                <p data-i18n="comingSoonFlavouredNote" class="mt-1 text-xs leading-relaxed text-[#46536E]">Made with our fresh milk.</p>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-[#2449B8]">Coming Soon</span>
+                <h4 class="mt-1 font-display text-lg font-semibold text-[#0B1F5E]">Flavoured Milk</h4>
+                <p class="mt-1 text-xs leading-relaxed text-[#46536E]">Made with our fresh milk.</p>
               </div>
             </div>
 
             <div class="flex flex-col overflow-hidden rounded-2xl border border-[#1638A6]/12 bg-[#EEF3FA]">
               <img src="./assets/images/soon-cheese.webp" alt="Fresh farmstead cheese blocks" width="720" height="540" loading="lazy" class="aspect-[4/3] w-full object-cover" />
               <div class="p-4">
-                <span data-i18n="comingSoonBadge" class="text-[11px] font-bold uppercase tracking-wider text-[#2449B8]">Coming Soon</span>
-                <h4 data-i18n="comingSoonCheese" class="mt-1 font-display text-lg font-semibold text-[#0B1F5E]">Cheese</h4>
-                <p data-i18n="comingSoonCheeseNote" class="mt-1 text-xs leading-relaxed text-[#46536E]">Fresh farmstead cheese from whole milk.</p>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-[#2449B8]">Coming Soon</span>
+                <h4 class="mt-1 font-display text-lg font-semibold text-[#0B1F5E]">Cheese</h4>
+                <p class="mt-1 text-xs leading-relaxed text-[#46536E]">Fresh farmstead cheese from whole milk.</p>
               </div>
             </div>
 
             <div class="flex flex-col overflow-hidden rounded-2xl border border-[#1638A6]/12 bg-[#EEF3FA]">
               <img src="./assets/images/soon-ghee.webp" alt="Golden desi ghee in a glass bowl" width="720" height="540" loading="lazy" class="aspect-[4/3] w-full object-cover" />
               <div class="p-4">
-                <span data-i18n="comingSoonBadge" class="text-[11px] font-bold uppercase tracking-wider text-[#2449B8]">Coming Soon</span>
-                <h4 data-i18n="comingSoonGhee" class="mt-1 font-display text-lg font-semibold text-[#0B1F5E]">Desi Ghee</h4>
-                <p data-i18n="comingSoonGheeNote" class="mt-1 text-xs leading-relaxed text-[#46536E]">Rich golden desi ghee made from our fresh milk.</p>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-[#2449B8]">Coming Soon</span>
+                <h4 class="mt-1 font-display text-lg font-semibold text-[#0B1F5E]">Desi Ghee</h4>
+                <p class="mt-1 text-xs leading-relaxed text-[#46536E]">Rich golden desi ghee made from our fresh milk.</p>
               </div>
             </div>
           </div>
@@ -411,8 +404,8 @@
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
         <div class="reveal-item max-w-2xl">
-          <p data-i18n="howOrderEyebrow" class="text-xs font-bold uppercase tracking-[0.16em] text-[#2449B8]">Simple &amp; Fast</p>
-          <h2 data-i18n="howOrderHeading" class="mt-2 font-display text-3xl font-semibold tracking-tight text-[#0B1F5E] sm:text-4xl">
+          <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#2449B8]">Simple &amp; Fast</p>
+          <h2 class="mt-2 font-display text-3xl font-semibold tracking-tight text-[#0B1F5E] sm:text-4xl">
             How to order
           </h2>
         </div>
@@ -420,20 +413,20 @@
         <!-- 3-Step Strip -->
         <div class="reveal-item mt-8 grid gap-5 md:grid-cols-3">
           <article class="rounded-2xl border border-[#1638A6]/15 bg-[#EEF3FA] p-6">
-            <h3 data-i18n="howStep1Title" class="font-display text-xl font-semibold text-[#0B1F5E]">1. Choose your area and quantity</h3>
-            <p data-i18n="howStep1Desc" class="mt-2 text-sm leading-relaxed text-[#46536E]">
+            <h3 class="font-display text-xl font-semibold text-[#0B1F5E]">1. Choose your area and quantity</h3>
+            <p class="mt-2 text-sm leading-relaxed text-[#46536E]">
               Pick your Mirpurkhas area and quantity starting from 1 kg.
             </p>
           </article>
           <article class="rounded-2xl border border-[#1638A6]/15 bg-[#EEF3FA] p-6">
-            <h3 data-i18n="howStep2Title" class="font-display text-xl font-semibold text-[#0B1F5E]">2. Send on WhatsApp</h3>
-            <p data-i18n="howStep2Desc" class="mt-2 text-sm leading-relaxed text-[#46536E]">
+            <h3 class="font-display text-xl font-semibold text-[#0B1F5E]">2. Send on WhatsApp</h3>
+            <p class="mt-2 text-sm leading-relaxed text-[#46536E]">
               Send your pre-filled order on WhatsApp with your name, address and a landmark.
             </p>
           </article>
           <article class="rounded-2xl border border-[#1638A6]/15 bg-[#EEF3FA] p-6">
-            <h3 data-i18n="howStep3Title" class="font-display text-xl font-semibold text-[#0B1F5E]">3. We deliver</h3>
-            <p data-i18n="howStep3Desc" class="mt-2 text-sm leading-relaxed text-[#46536E]">
+            <h3 class="font-display text-xl font-semibold text-[#0B1F5E]">3. We deliver</h3>
+            <p class="mt-2 text-sm leading-relaxed text-[#46536E]">
               Morning 5:00 AM – 9:00 AM or Evening 4:00 PM – 8:00 PM, 7 days a week. Free delivery.
             </p>
           </article>
@@ -441,23 +434,23 @@
 
         <!-- 3 Plans -->
         <div class="reveal-item mt-10">
-          <h3 data-i18n="plansHeading" class="font-display text-xl font-semibold text-[#0B1F5E]">Choose a plan that suits your home</h3>
+          <h3 class="font-display text-xl font-semibold text-[#0B1F5E]">Choose a plan that suits your home</h3>
           <div class="mt-4 grid gap-4 md:grid-cols-3">
             <div class="rounded-2xl border border-[#1638A6]/15 bg-white p-5">
-              <h4 data-i18n="planDailyTitle" class="font-display text-lg font-semibold text-[#0B1F5E]">Daily delivery (pause anytime)</h4>
-              <p data-i18n="planDailyDesc" class="mt-1.5 text-sm text-[#46536E]">
+              <h4 class="font-display text-lg font-semibold text-[#0B1F5E]">Daily delivery (pause anytime)</h4>
+              <p class="mt-1.5 text-sm text-[#46536E]">
                 Regular morning or evening drops. Message us before 9:00 PM to pause tomorrow.
               </p>
             </div>
             <div class="rounded-2xl border border-[#1638A6]/15 bg-white p-5">
-              <h4 data-i18n="planTrialTitle" class="font-display text-lg font-semibold text-[#0B1F5E]">3-day trial</h4>
-              <p data-i18n="planTrialDesc" class="mt-1.5 text-sm text-[#46536E]">
+              <h4 class="font-display text-lg font-semibold text-[#0B1F5E]">3-day trial</h4>
+              <p class="mt-1.5 text-sm text-[#46536E]">
                 Test our milk at home for three days before starting a regular schedule.
               </p>
             </div>
             <div class="rounded-2xl border border-[#1638A6]/15 bg-white p-5">
-              <h4 data-i18n="planOneTimeTitle" class="font-display text-lg font-semibold text-[#0B1F5E]">One-time order</h4>
-              <p data-i18n="planOneTimeDesc" class="mt-1.5 text-sm text-[#46536E]">
+              <h4 class="font-display text-lg font-semibold text-[#0B1F5E]">One-time order</h4>
+              <p class="mt-1.5 text-sm text-[#46536E]">
                 Order whenever your home needs fresh milk (minimum 1 kg).
               </p>
             </div>
@@ -474,31 +467,31 @@
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
         <div class="reveal-item max-w-2xl">
-          <p data-i18n="purityEyebrow" class="text-xs font-bold uppercase tracking-[0.16em] text-[#2449B8]">Daily Quality Checks</p>
-          <h2 data-i18n="purityHeading" class="mt-2 font-display text-3xl font-semibold tracking-tight text-[#0B1F5E] sm:text-4xl">
+          <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#2449B8]">Daily Quality Checks</p>
+          <h2 class="mt-2 font-display text-3xl font-semibold tracking-tight text-[#0B1F5E] sm:text-4xl">
             How we keep it pure
           </h2>
-          <p data-i18n="purityLead" class="mt-3 text-base text-[#46536E]">
+          <p class="mt-3 text-base text-[#46536E]">
             We accept only the best milk. This is exactly what happens before milk reaches you:
           </p>
         </div>
 
         <div class="reveal-item mt-8 grid gap-5 md:grid-cols-3">
           <article class="rounded-2xl border border-[#1638A6]/15 bg-white p-6">
-            <h3 data-i18n="purityStep1Title" class="font-display text-xl font-semibold text-[#0B1F5E]">1. Trusted farms</h3>
-            <p data-i18n="purityStep1Desc" class="mt-2.5 text-sm leading-relaxed text-[#46536E]">
+            <h3 class="font-display text-xl font-semibold text-[#0B1F5E]">1. Trusted farms</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-[#46536E]">
               Our own farm and partner farms around Mirpurkhas. Our team checks quality and hygiene at the farms.
             </p>
           </article>
           <article class="rounded-2xl border border-[#1638A6]/15 bg-white p-6">
-            <h3 data-i18n="purityStep2Title" class="font-display text-xl font-semibold text-[#0B1F5E]">2. Look and smell check</h3>
-            <p data-i18n="purityStep2Desc" class="mt-2.5 text-sm leading-relaxed text-[#46536E]">
+            <h3 class="font-display text-xl font-semibold text-[#0B1F5E]">2. Look and smell check</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-[#46536E]">
               Every day our staff check for sour smell, visible dirt and clotting. Milk that fails is rejected on the spot.
             </p>
           </article>
           <article class="rounded-2xl border border-[#1638A6]/15 bg-white p-6">
-            <h3 data-i18n="purityStep3Title" class="font-display text-xl font-semibold text-[#0B1F5E]">3. Lactometer test</h3>
-            <p data-i18n="purityStep3Desc" class="mt-2.5 text-sm leading-relaxed text-[#46536E]">
+            <h3 class="font-display text-xl font-semibold text-[#0B1F5E]">3. Lactometer test</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-[#46536E]">
               Every day we test the milk with a lactometer to check that no water has been added.
             </p>
           </article>
@@ -506,10 +499,10 @@
 
         <div class="reveal-item mt-8 rounded-2xl border border-[#0B1F5E]/20 bg-[#0B1F5E] p-6 text-white sm:flex sm:items-center sm:justify-between sm:gap-6">
           <div>
-            <p data-i18n="purityClosing" class="font-display text-xl font-semibold text-white">
+            <p class="font-display text-xl font-semibold text-white">
               Milk that does not pass does not go out.
             </p>
-            <p data-i18n="purityGuarantee" class="mt-1.5 text-sm text-[#DCE7FB]">
+            <p class="mt-1.5 text-sm text-[#DCE7FB]">
               If anything is not right with your delivery, message us on WhatsApp and we will replace it free of charge.
             </p>
           </div>
@@ -519,7 +512,7 @@
             rel="noopener noreferrer"
             class="mt-4 inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-full bg-[#D4942A] px-6 py-2.5 text-sm font-bold text-[#0B1F5E] transition-colors hover:bg-[#E3A73F] sm:mt-0"
           >
-            <span data-i18n="navOrderCta">Order on WhatsApp</span>
+            <span>Order on WhatsApp</span>
           </a>
         </div>
 
@@ -527,45 +520,54 @@
     </section>
 
     <!-- ======================================================================
-         6. OUR STORY
+         6. OUR STORY (THREE GENERATIONS TIMELINE)
          ====================================================================== -->
     <section id="our-story" class="py-14 sm:py-20">
-      <div class="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
-        <div class="reveal-item lg:col-span-6">
-          <p data-i18n="storyEyebrow" class="text-xs font-bold uppercase tracking-[0.16em] text-[#2449B8]">Our Story</p>
-          <h2 data-i18n="storyHeading" class="mt-2 font-display text-3xl font-semibold tracking-tight text-[#0B1F5E] sm:text-4xl">
-            Khas means special.
-          </h2>
-          <p data-i18n="storyBody" class="mt-4 text-base leading-relaxed text-[#46536E]">
-            We started KhasMilk in Mirpurkhas because every family deserves milk it can trust. Led by Asad Ullah, our farm is located at Village Pir Azeem Shah, Deh 100, near Mirpurkhas, Sindh, Pakistan.
-          </p>
-
-          <dl class="mt-6 grid gap-4 sm:grid-cols-2">
-            <div class="rounded-2xl border border-[#1638A6]/15 bg-[#EEF3FA] p-4">
-              <dt data-i18n="storyOwnerLabel" class="text-xs font-bold uppercase tracking-wider text-[#2449B8]">Founder</dt>
-              <dd data-i18n="storyOwnerValue" class="mt-1 font-display text-lg font-semibold text-[#0B1F5E]">Asad Ullah</dd>
-            </div>
-            <div class="rounded-2xl border border-[#1638A6]/15 bg-[#EEF3FA] p-4">
-              <dt data-i18n="storyLocationLabel" class="text-xs font-bold uppercase tracking-wider text-[#2449B8]">Our Farm Location</dt>
-              <dd data-i18n="storyLocationValue" class="mt-1 text-sm font-semibold text-[#0B1F5E]">Village Pir Azeem Shah, Deh 100, Near Mirpurkhas</dd>
-            </div>
-          </dl>
+        <div class="reveal-item max-w-2xl">
+          <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#2449B8]">OUR STORY</p>
+          <h2 class="mt-2 font-display text-3xl font-semibold tracking-tight text-[#0B1F5E] sm:text-4xl">Three Generations of Honest Farming.</h2>
         </div>
 
-        <!-- Empty / Placeholder Slot for Real Farm & Team Photo (No stock photo) -->
-        <div class="reveal-item lg:col-span-6">
-          <div id="farm-photo-slot" class="flex aspect-[4/3] w-full flex-col items-center justify-center rounded-3xl border-2 border-dashed border-[#1638A6]/25 bg-[#EEF3FA] p-6 text-center">
-            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#2449B8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect width="18" height="18" x="3" y="3" rx="2" ry="2" />
-              <circle cx="9" cy="9" r="2" />
-              <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
-            </svg>
-            <p data-i18n="storyPhotoCaption" class="mt-3 text-sm font-semibold text-[#0B1F5E]">
-              Real farm &amp; team photo coming soon
-            </p>
-          </div>
+        <!-- Timeline: Vertical on mobile, 3-column grid on desktop -->
+        <div class="reveal-item relative mt-10 space-y-6 border-l-2 border-[#1638A6]/20 pl-6 lg:grid lg:grid-cols-3 lg:gap-6 lg:space-y-0 lg:border-l-0 lg:pl-0">
+
+          <!-- 1970s -->
+          <article class="surface-card relative bg-white p-6 sm:p-7">
+            <span aria-hidden="true" class="absolute top-8 -left-[31px] h-3 w-3 rounded-full border-2 border-white bg-[#1638A6] lg:hidden"></span>
+            <h3 class="font-display text-xl font-semibold text-[#0B1F5E]">1970s &mdash; The Foundation</h3>
+            <p class="mt-3 text-sm leading-relaxed text-[#46536E] sm:text-base">Khasmilk didn't start as a business plan. It began in the village of Pir Azeem Shah Jilani, near Mirpurkhas, where my grandfather, Haji Sujawal Maher, kept cattle for our own household. Driven by a genuine love for agriculture and a reputation for complete honesty, he set a simple standard: do things the right way, without shortcuts.</p>
+          </article>
+
+          <!-- 2002 -->
+          <article class="surface-card relative bg-white p-6 sm:p-7">
+            <span aria-hidden="true" class="absolute top-8 -left-[31px] h-3 w-3 rounded-full border-2 border-white bg-[#1638A6] lg:hidden"></span>
+            <h3 class="font-display text-xl font-semibold text-[#0B1F5E]">2002 &mdash; Modernizing the Farm</h3>
+            <p class="mt-3 text-sm leading-relaxed text-[#46536E] sm:text-base">My father, Muhammed Umer Maher, turned that family tradition into a modern commercial cattle farm. For over twenty years, we operated entirely offline&mdash;growing through local trust, proper cattle care, and strict quality standards rather than marketing.</p>
+          </article>
+
+          <!-- 2026 -->
+          <article class="surface-card relative bg-white p-6 sm:p-7">
+            <span aria-hidden="true" class="absolute top-8 -left-[31px] h-3 w-3 rounded-full border-2 border-white bg-[#D4942A] lg:hidden"></span>
+            <h3 class="font-display text-xl font-semibold text-[#0B1F5E]">2026 &mdash; Direct to Your Doorstep</h3>
+            <p class="mt-3 text-sm leading-relaxed text-[#46536E] sm:text-base">Today, I, Asadullah Maher, have brought our family farm online as Khasmilk. By removing middlemen, we deliver pure, hygienic, farm-fresh milk straight from our sheds to homes across Mirpurkhas at honest, everyday prices.</p>
+          </article>
+
         </div>
+
+        <!-- Highlighted Closing Statement + CTA -->
+        <div class="reveal-item mt-8 rounded-2xl border border-[#1638A6]/18 bg-[#EEF3FA] p-6 shadow-[0_8px_24px_-16px_rgba(11,31,94,0.16)] sm:flex sm:items-center sm:justify-between sm:gap-6 sm:p-8">
+          <p class="font-display text-lg font-semibold leading-relaxed text-[#0B1F5E] sm:text-xl">Clean farms, disciplined staff, and zero compromise on quality. Join our mission to make fresh, healthy milk accessible to every family.</p>
+          <a
+            href="https://wa.me/923403031199?text=Assalam-o-Alaikum%20KhasMilk%2C%20I%20would%20like%20to%20order%20fresh%20milk."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-4 inline-flex min-h-[48px] shrink-0 items-center justify-center rounded-full bg-[#1638A6] px-7 py-3 text-sm font-bold text-white transition-colors hover:bg-[#0B1F5E] sm:mt-0"
+          >Order on WhatsApp</a>
+        </div>
+
+        <!-- Reserved slot for a real farm or family photo (leave hidden until owner supplies one) -->
 
       </div>
     </section>
@@ -577,11 +579,11 @@
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
         <div class="reveal-item max-w-2xl">
-          <p data-i18n="areasEyebrow" class="text-xs font-bold uppercase tracking-[0.16em] text-[#2449B8]">Coverage &amp; Schedule</p>
-          <h2 data-i18n="areasHeading" class="mt-2 font-display text-3xl font-semibold tracking-tight text-[#0B1F5E] sm:text-4xl">
+          <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#2449B8]">Coverage &amp; Schedule</p>
+          <h2 class="mt-2 font-display text-3xl font-semibold tracking-tight text-[#0B1F5E] sm:text-4xl">
             Delivery areas and times
           </h2>
-          <p data-i18n="areasLead" class="mt-3 text-base text-[#46536E]">
+          <p class="mt-3 text-base text-[#46536E]">
             Free delivery (minimum 1 kg) across seven Mirpurkhas areas, 7 days a week.
           </p>
         </div>
@@ -589,7 +591,7 @@
         <div class="reveal-item mt-8 grid gap-6 lg:grid-cols-12">
           <!-- 7 Real Areas -->
           <div class="rounded-2xl border border-[#1638A6]/15 bg-white p-6 lg:col-span-7">
-            <h3 data-i18n="areasListTitle" class="font-display text-xl font-semibold text-[#0B1F5E]">Where we deliver in Mirpurkhas</h3>
+            <h3 class="font-display text-xl font-semibold text-[#0B1F5E]">Where we deliver in Mirpurkhas</h3>
             <ul id="delivery-areas-list" class="mt-4 grid gap-2.5 sm:grid-cols-2">
               <li class="rounded-xl bg-[#EEF3FA] px-4 py-2.5 text-sm font-semibold text-[#0B1F5E]">Bagh e Bashir</li>
               <li class="rounded-xl bg-[#EEF3FA] px-4 py-2.5 text-sm font-semibold text-[#0B1F5E]">Khayaban-e-Yousuf</li>
@@ -599,25 +601,25 @@
               <li class="rounded-xl bg-[#EEF3FA] px-4 py-2.5 text-sm font-semibold text-[#0B1F5E]">Gulshan-e-Rehmat</li>
               <li class="rounded-xl bg-[#EEF3FA] px-4 py-2.5 text-sm font-semibold text-[#0B1F5E]">Khayaban e Sarhandi</li>
             </ul>
-            <p data-i18n="areaNotListedPrompt" class="mt-4 text-xs font-medium text-[#46536E]">
+            <p class="mt-4 text-xs font-medium text-[#46536E]">
               Not listed? Message us on WhatsApp with your location.
             </p>
           </div>
 
           <!-- Delivery Times -->
           <div class="rounded-2xl border border-[#1638A6]/15 bg-white p-6 lg:col-span-5">
-            <h3 data-i18n="timesTitle" class="font-display text-xl font-semibold text-[#0B1F5E]">Delivery times</h3>
+            <h3 class="font-display text-xl font-semibold text-[#0B1F5E]">Delivery times</h3>
             <div class="mt-4 space-y-3">
               <div class="rounded-xl bg-[#EEF3FA] px-4 py-3">
-                <span data-i18n="timesMorningLabel" class="block text-xs font-bold uppercase tracking-wider text-[#2449B8]">Morning</span>
-                <strong data-i18n="timesMorningValue" class="urdu-keep-ltr mt-0.5 block text-base font-bold text-[#0B1F5E]">5:00 AM – 9:00 AM</strong>
+                <span class="block text-xs font-bold uppercase tracking-wider text-[#2449B8]">Morning</span>
+                <strong class="mt-0.5 block text-base font-bold text-[#0B1F5E]">5:00 AM – 9:00 AM</strong>
               </div>
               <div class="rounded-xl bg-[#EEF3FA] px-4 py-3">
-                <span data-i18n="timesEveningLabel" class="block text-xs font-bold uppercase tracking-wider text-[#2449B8]">Evening</span>
-                <strong data-i18n="timesEveningValue" class="urdu-keep-ltr mt-0.5 block text-base font-bold text-[#0B1F5E]">4:00 PM – 8:00 PM</strong>
+                <span class="block text-xs font-bold uppercase tracking-wider text-[#2449B8]">Evening</span>
+                <strong class="mt-0.5 block text-base font-bold text-[#0B1F5E]">4:00 PM – 8:00 PM</strong>
               </div>
             </div>
-            <p data-i18n="timesDays" class="mt-4 text-sm font-semibold text-[#0B1F5E]">
+            <p class="mt-4 text-sm font-semibold text-[#0B1F5E]">
               Available 7 days a week · Free delivery · Minimum 1 kg
             </p>
           </div>
@@ -633,11 +635,11 @@
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
         <div class="reveal-item max-w-2xl">
-          <p data-i18n="builderEyebrow" class="text-xs font-bold uppercase tracking-[0.16em] text-[#2449B8]">Order in Under a Minute</p>
-          <h2 data-i18n="builderHeading" class="mt-2 font-display text-3xl font-semibold tracking-tight text-[#0B1F5E] sm:text-4xl">
+          <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#2449B8]">Order in Under a Minute</p>
+          <h2 class="mt-2 font-display text-3xl font-semibold tracking-tight text-[#0B1F5E] sm:text-4xl">
             Build your WhatsApp order
           </h2>
-          <p data-i18n="builderLead" class="mt-3 text-base text-[#46536E]">
+          <p class="mt-3 text-base text-[#46536E]">
             Pick your area, quantity and time slot. Your WhatsApp message updates live.
           </p>
         </div>
@@ -649,7 +651,7 @@
 
             <!-- Step 1: Area -->
             <div>
-              <label for="estimator-zone" data-i18n="stepAreaLabel" class="block text-xs font-bold uppercase tracking-wider text-[#0B1F5E]">
+              <label for="estimator-zone" class="block text-xs font-bold uppercase tracking-wider text-[#0B1F5E]">
                 1. Delivery Area
               </label>
               <select
@@ -673,14 +675,14 @@
                   rel="noopener noreferrer"
                   class="inline-flex min-h-[44px] items-center rounded-full border border-[#1638A6]/25 bg-white px-4 text-xs font-bold text-[#1638A6] transition-colors hover:bg-[#1638A6] hover:text-white"
                 >
-                  <span data-i18n="unlistedAreaBtn">My area isn't listed — ask on WhatsApp</span>
+                  <span>My area isn't listed — ask on WhatsApp</span>
                 </a>
               </div>
             </div>
 
             <!-- Step 2: Quantity in kg (Minimum 1 kg, no upper limit, direct decimal input + 0.5 kg stepper) -->
             <div>
-              <label for="milk-qty-input" data-i18n="stepQtyLabel" class="block text-xs font-bold uppercase tracking-wider text-[#0B1F5E]">
+              <label for="milk-qty-input" class="block text-xs font-bold uppercase tracking-wider text-[#0B1F5E]">
                 2. Quantity in kg (Minimum 1 kg)
               </label>
               <div class="mt-2 flex items-center justify-between gap-3 rounded-xl border border-[#1638A6]/20 bg-white px-3 py-1.5">
@@ -694,14 +696,14 @@
                     step="0.5"
                     value="1"
                     aria-label="Milk quantity in kg"
-                    class="urdu-keep-ltr w-24 rounded-lg border border-[#1638A6]/20 bg-[#EEF3FA] px-2.5 py-1.5 text-center font-display text-xl font-semibold text-[#0B1F5E] focus:border-[#1638A6] focus:outline-none"
+                    class="w-24 rounded-lg border border-[#1638A6]/20 bg-[#EEF3FA] px-2.5 py-1.5 text-center font-display text-xl font-semibold text-[#0B1F5E] focus:border-[#1638A6] focus:outline-none"
                   />
-                  <span data-i18n="qtyUnitLabel" class="text-sm font-bold text-[#0B1F5E]">kg</span>
+                  <span class="text-sm font-bold text-[#0B1F5E]">kg</span>
                 </div>
                 <button id="milk-qty-plus" type="button" aria-label="Increase milk quantity" class="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#EEF3FA] text-lg font-bold text-[#0B1F5E] hover:bg-[#DCE7FB]">+</button>
               </div>
               <p id="qty-error" role="alert" aria-live="polite" class="mt-1.5 hidden text-xs font-bold text-red-700"></p>
-              <p data-i18n="qtyHelp" class="mt-2 text-xs font-medium text-[#46536E]">
+              <p class="mt-2 text-xs font-medium text-[#46536E]">
                 Free delivery · Minimum 1 kg · Rs. 230 per kg
               </p>
             </div>
@@ -709,28 +711,28 @@
             <!-- Step 3: Time Slot & Step 4: Plan -->
             <div class="grid gap-5 sm:grid-cols-2">
               <div>
-                <p data-i18n="stepSlotLabel" class="text-xs font-bold uppercase tracking-wider text-[#0B1F5E]">3. Delivery Time Slot</p>
+                <p class="text-xs font-bold uppercase tracking-wider text-[#0B1F5E]">3. Delivery Time Slot</p>
                 <div class="mt-2 flex flex-col gap-2" role="group" aria-label="Select delivery time slot">
                   <button type="button" data-delivery-slot="morning" aria-pressed="true" class="min-h-[44px] cursor-pointer rounded-xl border border-[#1638A6] bg-[#1638A6] px-3.5 py-2 text-start text-xs font-bold text-white transition-colors">
-                    <span data-i18n="slotMorning">Morning (5:00 AM – 9:00 AM)</span>
+                    <span>Morning (5:00 AM – 9:00 AM)</span>
                   </button>
                   <button type="button" data-delivery-slot="evening" aria-pressed="false" class="min-h-[44px] cursor-pointer rounded-xl border border-[#1638A6]/20 bg-white px-3.5 py-2 text-start text-xs font-bold text-[#11192E] transition-colors">
-                    <span data-i18n="slotEvening">Evening (4:00 PM – 8:00 PM)</span>
+                    <span>Evening (4:00 PM – 8:00 PM)</span>
                   </button>
                 </div>
               </div>
 
               <div>
-                <p data-i18n="stepPlanLabel" class="text-xs font-bold uppercase tracking-wider text-[#0B1F5E]">4. Delivery Plan</p>
+                <p class="text-xs font-bold uppercase tracking-wider text-[#0B1F5E]">4. Delivery Plan</p>
                 <div class="mt-2 flex flex-col gap-2" role="group" aria-label="Select delivery plan">
                   <button type="button" data-plan-type="daily" aria-pressed="true" class="min-h-[44px] cursor-pointer rounded-xl border border-[#1638A6] bg-[#1638A6] px-3.5 py-2 text-start text-xs font-bold text-white transition-colors">
-                    <span data-i18n="planDailyOption">Daily delivery (pause anytime)</span>
+                    <span>Daily delivery (pause anytime)</span>
                   </button>
                   <button type="button" data-plan-type="trial" aria-pressed="false" class="min-h-[44px] cursor-pointer rounded-xl border border-[#1638A6]/20 bg-white px-3.5 py-2 text-start text-xs font-bold text-[#11192E] transition-colors">
-                    <span data-i18n="planTrialOption">3-day trial</span>
+                    <span>3-day trial</span>
                   </button>
                   <button type="button" data-plan-type="onetime" aria-pressed="false" class="min-h-[44px] cursor-pointer rounded-xl border border-[#1638A6]/20 bg-white px-3.5 py-2 text-start text-xs font-bold text-[#11192E] transition-colors">
-                    <span data-i18n="planOneTimeOption">One-time order</span>
+                    <span>One-time order</span>
                   </button>
                 </div>
               </div>
@@ -739,7 +741,7 @@
             <!-- Step 5 & 6: Name + House / Street Landmark -->
             <div class="grid gap-4 sm:grid-cols-2">
               <div>
-                <label for="estimator-name" data-i18n="stepNameLabel" class="block text-xs font-bold uppercase tracking-wider text-[#0B1F5E]">
+                <label for="estimator-name" class="block text-xs font-bold uppercase tracking-wider text-[#0B1F5E]">
                   5. Your Name
                 </label>
                 <input
@@ -750,7 +752,7 @@
                 />
               </div>
               <div>
-                <label for="estimator-address" data-i18n="stepLandmarkLabel" class="block text-xs font-bold uppercase tracking-wider text-[#0B1F5E]">
+                <label for="estimator-address" class="block text-xs font-bold uppercase tracking-wider text-[#0B1F5E]">
                   6. House / Street Landmark
                 </label>
                 <input
@@ -764,8 +766,8 @@
 
             <!-- Payment & Pause Rule Lines -->
             <div class="space-y-1.5 border-t border-[#1638A6]/12 pt-4 text-xs text-[#46536E]">
-              <p data-i18n="paymentRuleLine">Payment: Cash on Delivery (COD), Easypaisa, or JazzCash on 0340 3031199.</p>
-              <p data-i18n="pauseRuleLine">Pause rule: Message us on WhatsApp before 9:00 PM to pause or change tomorrow's delivery.</p>
+              <p>Payment: Cash on Delivery (COD), Easypaisa, or JazzCash on 0340 3031199.</p>
+              <p>Pause rule: Message us on WhatsApp before 9:00 PM to pause or change tomorrow's delivery.</p>
             </div>
 
           </div>
@@ -773,16 +775,16 @@
           <!-- Right Column: Live Total & WhatsApp Message Preview -->
           <div class="flex flex-col justify-between rounded-3xl border border-[#0B1F5E] bg-[#0B1F5E] p-6 text-white shadow-[0_14px_34px_-18px_rgba(11,31,94,0.4)] sm:p-8 lg:col-span-5">
             <div>
-              <span data-i18n="previewEyebrow" class="text-xs font-bold uppercase tracking-[0.16em] text-[#F4C36A]">
+              <span class="text-xs font-bold uppercase tracking-[0.16em] text-[#F4C36A]">
                 WhatsApp Order Preview
               </span>
-              <h3 data-i18n="previewTitle" class="mt-2 font-display text-2xl font-semibold text-white">Your Formatted Order</h3>
-              <p data-i18n="previewSub" class="mt-1 text-xs text-[#DCE7FB]">Review your message below, then send it directly on WhatsApp.</p>
+              <h3 class="mt-2 font-display text-2xl font-semibold text-white">Your Formatted Order</h3>
+              <p class="mt-1 text-xs text-[#DCE7FB]">Review your message below, then send it directly on WhatsApp.</p>
 
               <!-- Live Total Readout -->
               <div class="mt-4 flex items-center justify-between rounded-2xl border border-white/15 bg-[#1638A6]/45 px-4 py-3">
-                <span data-i18n="previewTotalLabel" class="text-xs font-semibold uppercase tracking-wider text-[#DCE7FB]">Estimated Total</span>
-                <strong id="order-live-total" class="urdu-keep-ltr font-display text-lg font-bold text-[#F4C36A]">1 kg × Rs. 230 = Rs. 230</strong>
+                <span class="text-xs font-semibold uppercase tracking-wider text-[#DCE7FB]">Estimated Total</span>
+                <strong id="order-live-total" class="font-display text-lg font-bold text-[#F4C36A]">1 kg × Rs. 230 = Rs. 230</strong>
               </div>
 
               <pre id="whatsapp-preview-text" class="mt-4 whitespace-pre-wrap rounded-2xl border border-white/15 bg-[#081647]/80 p-4 font-sans text-xs leading-relaxed text-white/95 sm:text-[13px]"></pre>
@@ -799,7 +801,7 @@
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
                 </svg>
-                <span data-i18n="sendOrderBtn">Order on WhatsApp</span>
+                <span>Order on WhatsApp</span>
               </a>
 
               <button
@@ -807,7 +809,7 @@
                 type="button"
                 class="flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-white/30 bg-transparent px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-white/10"
               >
-                <span data-i18n="copyOrderBtn">Copy message</span>
+                <span>Copy message</span>
               </button>
 
               <p id="estimator-copy-feedback" aria-live="polite" class="min-h-[1rem] text-center text-xs font-medium text-[#DCE7FB] opacity-0 transition-opacity"></p>
@@ -819,14 +821,14 @@
     </section>
 
     <!-- ======================================================================
-         9. FAQ ACCORDION (EXACTLY 7 QUESTIONS)
+         9. FAQ ACCORDION (6 QUESTIONS)
          ====================================================================== -->
     <section id="faq" class="border-t border-[#1638A6]/12 bg-[#EEF3FA] py-14 sm:py-20">
       <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
 
         <div class="reveal-item text-center">
-          <p data-i18n="faqEyebrow" class="text-xs font-bold uppercase tracking-[0.16em] text-[#2449B8]">Common Questions</p>
-          <h2 data-i18n="faqHeading" class="mt-2 font-display text-3xl font-semibold tracking-tight text-[#0B1F5E] sm:text-4xl">
+          <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#2449B8]">Common Questions</p>
+          <h2 class="mt-2 font-display text-3xl font-semibold tracking-tight text-[#0B1F5E] sm:text-4xl">
             Frequently Asked Questions
           </h2>
         </div>
@@ -836,14 +838,14 @@
           <!-- FAQ 1 -->
           <div class="rounded-2xl border border-[#1638A6]/15 bg-white px-5 py-3 sm:px-6">
             <button type="button" data-faq-trigger aria-expanded="true" aria-controls="faq-panel-1" class="flex min-h-[44px] w-full cursor-pointer items-center justify-between gap-4 text-start">
-              <span data-i18n="faq1Q" class="font-display text-base font-semibold text-[#0B1F5E] sm:text-lg">1. Do I need to boil the milk?</span>
+              <span class="font-display text-base font-semibold text-[#0B1F5E] sm:text-lg">1. Do I need to boil the milk?</span>
               <svg class="accordion-chevron shrink-0 text-[#1638A6]" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="m6 9 6 6 6-6" />
               </svg>
             </button>
             <div id="faq-panel-1" class="accordion-panel is-open">
               <div class="accordion-inner">
-                <p data-i18n="faq1A" class="pt-2 pb-1 text-sm leading-relaxed text-[#46536E]">
+                <p class="pt-2 pb-1 text-sm leading-relaxed text-[#46536E]">
                   Yes. Our milk is fresh and not pasteurised, so bring it to a gentle boil once, let it cool, then keep it in the fridge.
                 </p>
               </div>
@@ -853,14 +855,14 @@
           <!-- FAQ 2 -->
           <div class="rounded-2xl border border-[#1638A6]/15 bg-white px-5 py-3 sm:px-6">
             <button type="button" data-faq-trigger aria-expanded="false" aria-controls="faq-panel-2" class="flex min-h-[44px] w-full cursor-pointer items-center justify-between gap-4 text-start">
-              <span data-i18n="faq2Q" class="font-display text-base font-semibold text-[#0B1F5E] sm:text-lg">2. How long does it stay fresh?</span>
+              <span class="font-display text-base font-semibold text-[#0B1F5E] sm:text-lg">2. How long does it stay fresh?</span>
               <svg class="accordion-chevron shrink-0 text-[#1638A6]" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="m6 9 6 6 6-6" />
               </svg>
             </button>
             <div id="faq-panel-2" class="accordion-panel">
               <div class="accordion-inner">
-                <p data-i18n="faq2A" class="pt-2 pb-1 text-sm leading-relaxed text-[#46536E]">
+                <p class="pt-2 pb-1 text-sm leading-relaxed text-[#46536E]">
                   Once boiled and cooled, keep it on the coldest shelf (not the door) and use it within 1–2 days.
                 </p>
               </div>
@@ -870,14 +872,14 @@
           <!-- FAQ 3 -->
           <div class="rounded-2xl border border-[#1638A6]/15 bg-white px-5 py-3 sm:px-6">
             <button type="button" data-faq-trigger aria-expanded="false" aria-controls="faq-panel-3" class="flex min-h-[44px] w-full cursor-pointer items-center justify-between gap-4 text-start">
-              <span data-i18n="faq3Q" class="font-display text-base font-semibold text-[#0B1F5E] sm:text-lg">3. How do you check the milk?</span>
+              <span class="font-display text-base font-semibold text-[#0B1F5E] sm:text-lg">3. How do you check the milk?</span>
               <svg class="accordion-chevron shrink-0 text-[#1638A6]" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="m6 9 6 6 6-6" />
               </svg>
             </button>
             <div id="faq-panel-3" class="accordion-panel">
               <div class="accordion-inner">
-                <p data-i18n="faq3A" class="pt-2 pb-1 text-sm leading-relaxed text-[#46536E]">
+                <p class="pt-2 pb-1 text-sm leading-relaxed text-[#46536E]">
                   Every day we do a look-and-smell check, then a lactometer test for added water. Milk that fails is rejected.
                 </p>
               </div>
@@ -887,14 +889,14 @@
           <!-- FAQ 4 -->
           <div class="rounded-2xl border border-[#1638A6]/15 bg-white px-5 py-3 sm:px-6">
             <button type="button" data-faq-trigger aria-expanded="false" aria-controls="faq-panel-4" class="flex min-h-[44px] w-full cursor-pointer items-center justify-between gap-4 text-start">
-              <span data-i18n="faq4Q" class="font-display text-base font-semibold text-[#0B1F5E] sm:text-lg">4. How do I pause or change my order?</span>
+              <span class="font-display text-base font-semibold text-[#0B1F5E] sm:text-lg">4. How do I pause or change my order?</span>
               <svg class="accordion-chevron shrink-0 text-[#1638A6]" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="m6 9 6 6 6-6" />
               </svg>
             </button>
             <div id="faq-panel-4" class="accordion-panel">
               <div class="accordion-inner">
-                <p data-i18n="faq4A" class="pt-2 pb-1 text-sm leading-relaxed text-[#46536E]">
+                <p class="pt-2 pb-1 text-sm leading-relaxed text-[#46536E]">
                   Yes, no lock-in. Message us on WhatsApp before 9:00 PM to pause or change tomorrow's delivery.
                 </p>
               </div>
@@ -904,14 +906,14 @@
           <!-- FAQ 5 -->
           <div class="rounded-2xl border border-[#1638A6]/15 bg-white px-5 py-3 sm:px-6">
             <button type="button" data-faq-trigger aria-expanded="false" aria-controls="faq-panel-5" class="flex min-h-[44px] w-full cursor-pointer items-center justify-between gap-4 text-start">
-              <span data-i18n="faq5Q" class="font-display text-base font-semibold text-[#0B1F5E] sm:text-lg">5. Which areas do you deliver to?</span>
+              <span class="font-display text-base font-semibold text-[#0B1F5E] sm:text-lg">5. Which areas do you deliver to?</span>
               <svg class="accordion-chevron shrink-0 text-[#1638A6]" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="m6 9 6 6 6-6" />
               </svg>
             </button>
             <div id="faq-panel-5" class="accordion-panel">
               <div class="accordion-inner">
-                <p data-i18n="faq5A" class="pt-2 pb-1 text-sm leading-relaxed text-[#46536E]">
+                <p class="pt-2 pb-1 text-sm leading-relaxed text-[#46536E]">
                   We deliver to Bagh e Bashir, Khayaban-e-Yousuf, Gulshan-e-Haider, Muhajir Colony, Jamnadas Colony, Gulshan-e-Rehmat, and Khayaban e Sarhandi. Not listed? Send your location on WhatsApp.
                 </p>
               </div>
@@ -921,14 +923,14 @@
           <!-- FAQ 6 -->
           <div class="rounded-2xl border border-[#1638A6]/15 bg-white px-5 py-3 sm:px-6">
             <button type="button" data-faq-trigger aria-expanded="false" aria-controls="faq-panel-6" class="flex min-h-[44px] w-full cursor-pointer items-center justify-between gap-4 text-start">
-              <span data-i18n="faq6Q" class="font-display text-base font-semibold text-[#0B1F5E] sm:text-lg">6. How do I pay?</span>
+              <span class="font-display text-base font-semibold text-[#0B1F5E] sm:text-lg">6. How do I pay?</span>
               <svg class="accordion-chevron shrink-0 text-[#1638A6]" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="m6 9 6 6 6-6" />
               </svg>
             </button>
             <div id="faq-panel-6" class="accordion-panel">
               <div class="accordion-inner">
-                <p data-i18n="faq6A" class="pt-2 pb-1 text-sm leading-relaxed text-[#46536E]">
+                <p class="pt-2 pb-1 text-sm leading-relaxed text-[#46536E]">
                   Cash on Delivery (COD), Easypaisa, or JazzCash on 0340 3031199.
                 </p>
               </div>
@@ -960,10 +962,10 @@
               loading="lazy"
               class="h-[24px] w-auto brightness-0 invert"
             />
-            <span data-i18n="slogan" class="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#F4C36A]">Pure. Healthy. Khas.</span>
+            <span class="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#F4C36A]">Pure. Healthy. Khas.</span>
           </div>
 
-          <p data-i18n="footerDesc" class="mt-4 max-w-sm text-sm leading-relaxed text-[#DCE7FB]">
+          <p class="mt-4 max-w-sm text-sm leading-relaxed text-[#DCE7FB]">
             Fresh milk from our farm and trusted partner farms near Mirpurkhas, checked every day and delivered to your door.
           </p>
 
@@ -986,45 +988,45 @@
 
         <!-- Quick Links -->
         <div class="lg:col-span-2">
-          <h3 data-i18n="footerLinksTitle" class="font-display text-base font-semibold text-white">Quick Links</h3>
+          <h3 class="font-display text-base font-semibold text-white">Quick Links</h3>
           <ul class="mt-4 space-y-2 text-sm text-[#DCE7FB]">
-            <li><a href="#products" data-i18n="navProducts" class="inline-flex min-h-[32px] items-center transition-colors hover:text-[#F4C36A]">Products</a></li>
-            <li><a href="#how-to-order" data-i18n="navHowToOrder" class="inline-flex min-h-[32px] items-center transition-colors hover:text-[#F4C36A]">How to Order</a></li>
-            <li><a href="#how-we-keep-it-pure" data-i18n="navPurity" class="inline-flex min-h-[32px] items-center transition-colors hover:text-[#F4C36A]">Our Checks</a></li>
-            <li><a href="#our-story" data-i18n="navStory" class="inline-flex min-h-[32px] items-center transition-colors hover:text-[#F4C36A]">Our Story</a></li>
-            <li><a href="#delivery-areas" data-i18n="navAreas" class="inline-flex min-h-[32px] items-center transition-colors hover:text-[#F4C36A]">Delivery Areas</a></li>
+            <li><a href="#products" class="inline-flex min-h-[32px] items-center transition-colors hover:text-[#F4C36A]">Products</a></li>
+            <li><a href="#how-to-order" class="inline-flex min-h-[32px] items-center transition-colors hover:text-[#F4C36A]">How to Order</a></li>
+            <li><a href="#how-we-keep-it-pure" class="inline-flex min-h-[32px] items-center transition-colors hover:text-[#F4C36A]">Our Checks</a></li>
+            <li><a href="#our-story" class="inline-flex min-h-[32px] items-center transition-colors hover:text-[#F4C36A]">Our Story</a></li>
+            <li><a href="#delivery-areas" class="inline-flex min-h-[32px] items-center transition-colors hover:text-[#F4C36A]">Delivery Areas</a></li>
           </ul>
         </div>
 
         <!-- Contact, Support Hours & Farm Location -->
         <div class="lg:col-span-3">
-          <h3 data-i18n="footerContactTitle" class="font-display text-base font-semibold text-white">Contact &amp; Farm Location</h3>
+          <h3 class="font-display text-base font-semibold text-white">Contact &amp; Farm Location</h3>
           <ul class="mt-4 space-y-2.5 text-sm text-[#DCE7FB]">
             <li>
-              <strong data-i18n="footerSupportLabel" class="font-semibold text-white">Support hours:</strong>
-              <span data-i18n="footerSupportValue">9:00 AM – 8:00 PM (7 days a week)</span>
+              <strong class="font-semibold text-white">Support hours:</strong>
+              <span>9:00 AM – 8:00 PM (7 days a week)</span>
             </li>
             <li>
-              <strong data-i18n="footerTimesLabel" class="font-semibold text-white">Delivery times:</strong>
-              <span data-i18n="footerTimesValue">Morning 5:00 AM – 9:00 AM · Evening 4:00 PM – 8:00 PM</span>
+              <strong class="font-semibold text-white">Delivery times:</strong>
+              <span>Morning 5:00 AM – 9:00 AM · Evening 4:00 PM – 8:00 PM</span>
             </li>
             <li>
-              <strong data-i18n="footerPhoneLabel" class="font-semibold text-white">WhatsApp &amp; Call:</strong>
-              <a href="https://wa.me/923403031199" target="_blank" rel="noopener noreferrer" class="urdu-keep-ltr underline decoration-[#D4942A] underline-offset-4 hover:text-[#F4C36A]">+92 340 3031199</a>
+              <strong class="font-semibold text-white">WhatsApp &amp; Call:</strong>
+              <a href="https://wa.me/923403031199" target="_blank" rel="noopener noreferrer" class="underline decoration-[#D4942A] underline-offset-4 hover:text-[#F4C36A]">+92 340 3031199</a>
               <span> / </span>
-              <a href="tel:+923403031199" class="urdu-keep-ltr underline decoration-[#D4942A] underline-offset-4 hover:text-[#F4C36A]">0340 3031199</a>
+              <a href="tel:+923403031199" class="underline decoration-[#D4942A] underline-offset-4 hover:text-[#F4C36A]">0340 3031199</a>
             </li>
             <li>
-              <strong data-i18n="footerLocationLabel" class="font-semibold text-white">Our Farm Location:</strong>
-              <span data-i18n="footerLocationValue">Village Pir Azeem Shah, Deh 100, Near Mirpurkhas, Sindh, Pakistan</span>
+              <strong class="font-semibold text-white">Our Farm Location:</strong>
+              <span>Village Pir Azeem Shah, Deh 100, Near Mirpurkhas, Sindh, Pakistan</span>
             </li>
           </ul>
         </div>
 
         <!-- Launch Waitlist Form (WhatsApp Number Only -> Google Forms) -->
         <div class="lg:col-span-3">
-          <h3 data-i18n="waitlistTitle" class="font-display text-base font-semibold text-white">Get notified when Yogurt &amp; Flavoured Milk launch</h3>
-          <p data-i18n="waitlistDesc" class="mt-2 text-xs leading-relaxed text-[#DCE7FB]">
+          <h3 class="font-display text-base font-semibold text-white">Get notified when Yogurt &amp; Flavoured Milk launch</h3>
+          <p class="mt-2 text-xs leading-relaxed text-[#DCE7FB]">
             Enter your WhatsApp number and we will message you the day Fresh Yogurt (Dahi), Flavoured Milk, Cheese or Desi Ghee are ready.
           </p>
           <form id="waitlist-form" class="mt-4 space-y-2.5" novalidate>
@@ -1041,7 +1043,7 @@
               type="submit"
               class="min-h-[44px] w-full cursor-pointer rounded-full bg-[#D4942A] px-5 py-2.5 text-sm font-bold text-[#0B1F5E] transition-colors hover:bg-[#E3A73F]"
             >
-              <span data-i18n="waitlistBtn">Get notified on WhatsApp</span>
+              <span>Get notified on WhatsApp</span>
             </button>
             <p id="waitlist-status" aria-live="polite" class="min-h-[1rem] text-xs"></p>
           </form>
@@ -1051,7 +1053,7 @@
 
       <div class="mt-8 flex flex-col items-start justify-between gap-3 text-xs text-[#DCE7FB]/85 sm:flex-row sm:items-center">
         <p>&copy; 2026 KhasMilk. Mirpurkhas, Sindh, Pakistan.</p>
-        <p data-i18n="footerBottomTagline" class="font-semibold text-[#F4C36A]">Pure. Healthy. Khas.</p>
+        <p class="font-semibold text-[#F4C36A]">Pure. Healthy. Khas.</p>
       </div>
     </div>
   </footer>
@@ -1082,7 +1084,7 @@
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
       </svg>
-      <span data-i18n="stickyCallLabel">Call</span>
+      <span>Call</span>
     </a>
     <a
       href="https://wa.me/923403031199?text=Assalam-o-Alaikum%20KhasMilk%2C%20I%20would%20like%20to%20order%20fresh%20milk."
@@ -1093,7 +1095,7 @@
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
       </svg>
-      <span data-i18n="stickyOrderLabel">Order on WhatsApp</span>
+      <span>Order on WhatsApp</span>
     </a>
   </div>
 
