@@ -8,9 +8,9 @@
       "Courier New", monospace;
     --spacing: 0.25rem;
     --container-sm: 24rem;
+    --container-lg: 32rem;
     --container-xl: 36rem;
     --container-2xl: 42rem;
-    --container-4xl: 56rem;
     --container-7xl: 80rem;
     --text-xs: 0.75rem;
     --text-xs--line-height: calc(1 / 0.75);
@@ -426,6 +426,9 @@
   .max-w-7xl {
     max-width: var(--container-7xl);
   }
+  .max-w-lg {
+    max-width: var(--container-lg);
+  }
   .max-w-sm {
     max-width: var(--container-sm);
   }
@@ -683,9 +686,6 @@
   .object-cover {
     object-fit: cover;
   }
-  .object-center {
-    object-position: center;
-  }
   .p-1 {
     padding: var(--spacing);
   }
@@ -930,6 +930,9 @@
   }
   .opacity-50 {
     opacity: 50%;
+  }
+  .filter {
+    filter: var(--tw-blur, ) var(--tw-brightness, ) var(--tw-contrast, ) var(--tw-grayscale, ) var(--tw-hue-rotate, ) var(--tw-invert, ) var(--tw-saturate, ) var(--tw-sepia, ) var(--tw-drop-shadow, );
   }
   .backdrop-blur-md {
     --tw-backdrop-blur: blur(var(--blur-md));
@@ -1428,25 +1431,72 @@
   background-color: rgb(249 250 252 / 98%);
   border-bottom-color: var(--border-strong);
 }
-.hero-photo-stage {
+.hero-carton-stage {
   position: relative;
-  padding: 0.25rem 0.625rem 0.625rem 0.25rem;
+  width: 100%;
+  max-width: 500px;
+  aspect-ratio: 10 / 9;
+  margin-inline: auto;
+  perspective: 1200px;
 }
-.hero-photo-backdrop {
+.hero-art-back {
   position: absolute;
-  inset: 1rem 0 0 1rem;
-  border-radius: 1.5rem 4rem 1.5rem 4rem;
-  background-color: rgb(255 225 105 / 45%);
-  border: 1px solid rgb(0 71 255 / 16%);
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
 }
-.hero-photo-frame {
-  position: relative;
-  overflow: hidden;
-  border-radius: 1.5rem 4rem 1.5rem 4rem;
-  border: 1px solid rgb(0 71 255 / 16%);
-  background-color: #F9FAFC;
-  box-shadow: 0 24px 48px -24px rgb(17 24 39 / 24%), 0 8px 20px -12px rgb(0 71 255 / 18%);
+.hero-art-front {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.hero-carton-shadow {
+  position: absolute;
+  z-index: 1;
+  bottom: 9.5%;
+  left: 50%;
+  width: 68%;
+  height: 6%;
+  transform: translateX(-50%);
+  background: radial-gradient( ellipse at center, rgb(17 24 39 / 17%) 0%, rgb(17 24 39 / 6%) 46%, transparent 74% );
+  pointer-events: none;
+}
+.hero-carton-1ltr {
+  position: absolute;
+  z-index: 2;
+  left: 19%;
+  bottom: 13.5%;
+  height: 69%;
+  width: auto;
+  transform-origin: bottom right;
+  transform: rotate(-5deg);
+  filter: drop-shadow(-8px 16px 18px rgb(17 24 39 / 13%));
+  transition: transform 0.45s var(--ease-editorial);
+}
+.hero-carton-2ltr {
+  position: absolute;
+  z-index: 3;
+  right: 16%;
+  bottom: 12%;
+  height: 80%;
+  width: auto;
+  transform-origin: bottom center;
+  transform: rotate(2deg) rotateY(-3deg);
+  filter: drop-shadow(8px 18px 22px rgb(17 24 39 / 15%));
+  transition: transform 0.45s var(--ease-editorial);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .hero-carton-stage:hover .hero-carton-1ltr {
+    transform: rotate(-7deg) translate(-3px, -3px);
+  }
+  .hero-carton-stage:hover .hero-carton-2ltr {
+    transform: rotate(2.8deg) rotateY(-1deg) translateY(-4px);
+  }
 }
 .surface-card {
   background-color: #F9FAFC;
@@ -1609,6 +1659,59 @@ html.motion-armed.has-gsap .reveal-item.is-visible {
   syntax: "*";
   inherits: false;
 }
+@property --tw-blur {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-brightness {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-contrast {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-grayscale {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-hue-rotate {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-invert {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-opacity {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-saturate {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-sepia {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-drop-shadow {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-drop-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-drop-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-drop-shadow-size {
+  syntax: "*";
+  inherits: false;
+}
 @property --tw-backdrop-blur {
   syntax: "*";
   inherits: false;
@@ -1667,6 +1770,19 @@ html.motion-armed.has-gsap .reveal-item.is-visible {
       --tw-leading: initial;
       --tw-font-weight: initial;
       --tw-tracking: initial;
+      --tw-blur: initial;
+      --tw-brightness: initial;
+      --tw-contrast: initial;
+      --tw-grayscale: initial;
+      --tw-hue-rotate: initial;
+      --tw-invert: initial;
+      --tw-opacity: initial;
+      --tw-saturate: initial;
+      --tw-sepia: initial;
+      --tw-drop-shadow: initial;
+      --tw-drop-shadow-color: initial;
+      --tw-drop-shadow-alpha: 100%;
+      --tw-drop-shadow-size: initial;
       --tw-backdrop-blur: initial;
       --tw-backdrop-brightness: initial;
       --tw-backdrop-contrast: initial;

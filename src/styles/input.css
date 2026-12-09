@@ -127,31 +127,85 @@
 }
 
 /* ==========================================================================
-   Hero Photo Stage (Asymmetric Editorial Frame + Soft Buttercream Offset)
+   Hero Background-Free Dual-Carton Stage + Subtle Foreground/Around Line Art
    ========================================================================== */
-.hero-photo-stage {
+.hero-carton-stage {
   position: relative;
-  padding: 0.25rem 0.625rem 0.625rem 0.25rem;
+  width: 100%;
+  max-width: 500px;
+  aspect-ratio: 10 / 9;
+  margin-inline: auto;
+  perspective: 1200px;
 }
 
-.hero-photo-backdrop {
+.hero-art-back {
   position: absolute;
-  inset: 1rem 0 0 1rem;
-  border-radius: 1.5rem 4rem 1.5rem 4rem;
-  background-color: rgb(255 225 105 / 45%);
-  border: 1px solid rgb(0 71 255 / 16%);
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
 }
 
-.hero-photo-frame {
-  position: relative;
-  overflow: hidden;
-  border-radius: 1.5rem 4rem 1.5rem 4rem;
-  border: 1px solid rgb(0 71 255 / 16%);
-  background-color: #F9FAFC;
-  box-shadow:
-    0 24px 48px -24px rgb(17 24 39 / 24%),
-    0 8px 20px -12px rgb(0 71 255 / 18%);
+.hero-art-front {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.hero-carton-shadow {
+  position: absolute;
+  z-index: 1;
+  bottom: 9.5%;
+  left: 50%;
+  width: 68%;
+  height: 6%;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    ellipse at center,
+    rgb(17 24 39 / 17%) 0%,
+    rgb(17 24 39 / 6%) 46%,
+    transparent 74%
+  );
+  pointer-events: none;
+}
+
+.hero-carton-1ltr {
+  position: absolute;
+  z-index: 2;
+  left: 19%;
+  bottom: 13.5%;
+  height: 69%;
+  width: auto;
+  transform-origin: bottom right;
+  transform: rotate(-5deg);
+  filter: drop-shadow(-8px 16px 18px rgb(17 24 39 / 13%));
+  transition: transform 0.45s var(--ease-editorial);
+}
+
+.hero-carton-2ltr {
+  position: absolute;
+  z-index: 3;
+  right: 16%;
+  bottom: 12%;
+  height: 80%;
+  width: auto;
+  transform-origin: bottom center;
+  transform: rotate(2deg) rotateY(-3deg);
+  filter: drop-shadow(8px 18px 22px rgb(17 24 39 / 15%));
+  transition: transform 0.45s var(--ease-editorial);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .hero-carton-stage:hover .hero-carton-1ltr {
+    transform: rotate(-7deg) translate(-3px, -3px);
+  }
+  .hero-carton-stage:hover .hero-carton-2ltr {
+    transform: rotate(2.8deg) rotateY(-1deg) translateY(-4px);
+  }
 }
 
 /* ==========================================================================

@@ -224,23 +224,73 @@
           </div>
         </div>
 
-        <!-- Right Column: Hero Photo Slot (Editorial Asymmetric Frame + Soft Pistachio Depth) -->
-        <div data-hero-reveal class="reveal-item relative mx-auto w-full max-w-xl lg:col-span-6">
-          <div class="hero-photo-stage">
-            <div aria-hidden="true" class="hero-photo-backdrop"></div>
-            <div class="hero-photo-frame">
-              <img
-                src="./assets/images/hero-fresh-milk-800.webp"
-                srcset="./assets/images/hero-fresh-milk-480.webp 480w, ./assets/images/hero-fresh-milk-800.webp 800w, ./assets/images/hero-fresh-milk-1200.webp 1200w"
-                sizes="(max-width: 640px) 92vw, (max-width: 1024px) 576px, 536px"
-                alt="Two KhasMilk fresh milk cartons beside a clear glass pitcher of milk on a white marble board"
-                width="800"
-                height="600"
-                fetchpriority="high"
-                decoding="async"
-                class="aspect-[4/3] w-full object-cover object-center"
-              />
-            </div>
+        <!-- Right Column: Clean Cartons Anchored by Subtle Grounded Wax-Crayon Horizon -->
+        <div data-hero-reveal class="reveal-item relative mx-auto w-full max-w-lg lg:col-span-6">
+          <div class="hero-carton-stage">
+
+            <!-- Grounded Hand-Drawn Crayon Floor Horizon & Corner Meadow Tufts (Clear Sky Above) -->
+            <svg class="hero-art-back" viewBox="0 0 540 480" fill="none" aria-hidden="true">
+              <defs>
+                <!-- Authentic Wax Crayon & Paper-Tooth Texture Filter -->
+                <filter id="crayonTooth" x="-15%" y="-15%" width="130%" height="130%">
+                  <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="3" seed="7" result="paperGrain" />
+                  <feDisplacementMap in="SourceGraphic" in2="paperGrain" scale="3.2" xChannelSelector="R" yChannelSelector="G" result="wobblyInk" />
+                  <feColorMatrix in="paperGrain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 3.2 -0.65" result="crayonSpeckle" />
+                  <feComposite in="wobblyInk" in2="crayonSpeckle" operator="in" />
+                </filter>
+              </defs>
+
+              <g filter="url(#crayonTooth)">
+                <!-- Broad Warm Buttercream Crayon Floor Shading Strictly Below Cartons -->
+                <path d="M56 446 C158 452 346 452 486 442" stroke="#FFE169" stroke-opacity="0.72" stroke-width="7.5" stroke-linecap="round" />
+                <path d="M108 456 C204 462 338 461 446 452" stroke="#FFE169" stroke-opacity="0.52" stroke-width="5.5" stroke-linecap="round" />
+
+                <!-- Quick Diagonal Crayon Floor Hatch Marks Underneath Base -->
+                <path d="M138 458 L152 444 M168 460 L182 446 M204 461 L218 447 M244 461 L258 447 M286 460 L300 446 M326 459 L340 445 M364 457 L378 443 M402 454 L416 440" stroke="#0047FF" stroke-opacity="0.16" stroke-width="2" stroke-linecap="round" />
+
+                <!-- Double Hand-Sketched Cobalt Crayon Tabletop Horizon Contours -->
+                <path d="M36 439 C152 446 358 446 504 435" stroke="#0047FF" stroke-opacity="0.26" stroke-width="2.3" stroke-linecap="round" />
+                <path d="M84 449 C196 455 344 454 464 445" stroke="#0047FF" stroke-opacity="0.16" stroke-width="1.8" stroke-linecap="round" />
+
+                <!-- Subtle Fresh Apricot Crayon Underline Accent Flourish -->
+                <path d="M174 466 C244 469 318 468 386 463" stroke="#FF7A59" stroke-opacity="0.45" stroke-width="2.4" stroke-linecap="round" />
+
+                <!-- Small Low Grounded Grass Tuft Sitting On Left Corner of Horizon (x <= 72, Clear of 1 Ltr Box) -->
+                <path d="M54 439 C46 418 38 402 32 390 M58 439 C56 414 58 394 64 382 M62 439 C68 420 74 406 80 398" stroke="#0047FF" stroke-opacity="0.22" stroke-width="2" stroke-linecap="round" />
+                <path d="M38 424 L56 412 M44 410 L62 398" stroke="#FFE169" stroke-opacity="0.6" stroke-width="3.2" stroke-linecap="round" />
+
+                <!-- Small Low Grounded Grass Tuft Sitting On Right Corner of Horizon (x >= 474, Clear of 2 Ltr Box) -->
+                <path d="M484 436 C490 416 498 400 506 390 M480 436 C478 416 476 402 474 392 M488 436 C498 422 508 412 516 406" stroke="#0047FF" stroke-opacity="0.21" stroke-width="2" stroke-linecap="round" />
+                <path d="M480 420 L498 410" stroke="#FF7A59" stroke-opacity="0.38" stroke-width="2.8" stroke-linecap="round" />
+              </g>
+            </svg>
+
+            <div aria-hidden="true" class="hero-carton-shadow"></div>
+
+            <img
+              src="./assets/images/hero-carton-1ltr-260.webp"
+              srcset="./assets/images/hero-carton-1ltr-260.webp 260w, ./assets/images/hero-carton-1ltr-440.webp 440w"
+              sizes="(max-width: 640px) 132px, 198px"
+              alt="KhasMilk 1 Ltr fresh milk carton tilted subtly beside the 2 Ltr carton"
+              width="260"
+              height="600"
+              fetchpriority="high"
+              decoding="async"
+              class="hero-carton-1ltr"
+            />
+
+            <img
+              src="./assets/images/hero-carton-2ltr-320.webp"
+              srcset="./assets/images/hero-carton-2ltr-320.webp 320w, ./assets/images/hero-carton-2ltr-540.webp 540w"
+              sizes="(max-width: 640px) 168px, 238px"
+              alt="KhasMilk 2 Ltr fresh milk carton"
+              width="320"
+              height="691"
+              fetchpriority="high"
+              decoding="async"
+              class="hero-carton-2ltr"
+            />
+
           </div>
         </div>
 
