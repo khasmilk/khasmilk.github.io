@@ -1,23 +1,24 @@
 @import "tailwindcss";
 
 /* ==========================================================================
-   KhasMilk — Royal Blue & Pure Milk White Design System
+   KhasMilk — Updated 5-Color Palette System
+   Primary:    Khas Electric Cobalt  #0047FF  (0, 71, 255)
+   Secondary:  Fresh Apricot         #FF7A59  (255, 122, 89)
+   Canvas:     Pure Milk White       #F9FAFC  (249, 250, 252)
+   Accent:     Buttercream Yellow    #FFE169  (255, 225, 105)
+   Typography: Obsidian Slate        #111827  (17, 24, 39)
    ========================================================================== */
 
 :root {
-  --bg-canvas: #FFFFFF;
-  --bg-surface: #EEF3FA;
-  --bg-surface-alt: #E2EAF6;
-  --brand-royal: #1638A6;
-  --brand-navy: #0B1F5E;
-  --brand-azure: #2449B8;
-  --accent-gold: #D4942A;
-  --accent-gold-hover: #E3A73F;
-  --accent-gold-soft: #FBF2DF;
-  --text-charcoal: #11192E;
-  --text-muted: #46536E;
-  --border-subtle: rgba(22, 56, 166, 0.12);
-  --border-strong: rgba(22, 56, 166, 0.24);
+  color-scheme: light;
+  --color-cobalt: #0047FF;
+  --color-apricot: #FF7A59;
+  --color-milk: #F9FAFC;
+  --color-butter: #FFE169;
+  --color-obsidian: #111827;
+  --bg-canvas: #F9FAFC;
+  --border-subtle: rgb(0 71 255 / 14%);
+  --border-strong: rgb(0 71 255 / 28%);
   --font-display: "Fraunces", Georgia, "Times New Roman", serif;
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --radius-card: 1.5rem;
@@ -25,14 +26,12 @@
 }
 
 @theme {
-  --color-canvas: #FFFFFF;
-  --color-surface: #EEF3FA;
-  --color-royal: #1638A6;
-  --color-navy: #0B1F5E;
-  --color-azure: #2449B8;
-  --color-gold: #D4942A;
-  --color-charcoal: #11192E;
-  --color-muted: #46536E;
+  --color-*: initial;
+  --color-canvas: #F9FAFC;
+  --color-cobalt: #0047FF;
+  --color-apricot: #FF7A59;
+  --color-butter: #FFE169;
+  --color-obsidian: #111827;
   --font-display: "Fraunces", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
 }
@@ -41,8 +40,9 @@
   html {
     scroll-behavior: smooth;
     background-color: var(--bg-canvas);
-    color: var(--text-charcoal);
+    color: var(--color-obsidian);
     font-family: var(--font-sans);
+    accent-color: var(--color-cobalt);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
@@ -50,30 +50,41 @@
 
   body {
     background-color: var(--bg-canvas);
-    color: var(--text-charcoal);
+    color: var(--color-obsidian);
     overflow-x: hidden;
     line-height: 1.65;
   }
 
   h1, h2, h3, h4, .font-display {
     font-family: var(--font-display);
-    color: var(--brand-navy);
+    color: var(--color-obsidian);
     letter-spacing: -0.02em;
   }
 
   ::selection {
-    background-color: #DCE7FB;
-    color: var(--brand-navy);
+    background-color: #FFE169;
+    color: #111827;
   }
 
   :focus-visible {
-    outline: 2px solid var(--accent-gold);
+    outline: 2px solid #0047FF;
     outline-offset: 3px;
+  }
+
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  input[type="number"] {
+    -moz-appearance: textfield;
+    appearance: textfield;
   }
 }
 
 /* ==========================================================================
-   Swappable Logo Slot
+   Swappable Logo Slot & Palette-Exact Wordmark Rendering
    ========================================================================== */
 .brand-logo-slot {
   display: inline-flex;
@@ -85,17 +96,25 @@
   flex-shrink: 0;
 }
 
-.brand-logo-slot img {
-  max-height: 1.65rem;
-  width: auto;
+.brand-logo-mark {
   display: block;
+  background-color: #0047FF;
+  -webkit-mask: url("../images/khasmilk-logo.webp") no-repeat left center / contain;
+          mask: url("../images/khasmilk-logo.webp") no-repeat left center / contain;
+}
+
+.brand-logo-mark-cream {
+  display: block;
+  background-color: #F9FAFC;
+  -webkit-mask: url("../images/khasmilk-logo.webp") no-repeat left center / contain;
+          mask: url("../images/khasmilk-logo.webp") no-repeat left center / contain;
 }
 
 /* ==========================================================================
    Sticky Header
    ========================================================================== */
 .site-header {
-  background-color: rgba(255, 255, 255, 0.92);
+  background-color: rgb(249 250 252 / 92%);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border-subtle);
@@ -103,24 +122,68 @@
 }
 
 .site-header.is-scrolled {
-  background-color: rgba(255, 255, 255, 0.98);
+  background-color: rgb(249 250 252 / 98%);
   border-bottom-color: var(--border-strong);
 }
 
 /* ==========================================================================
-   Subtle Surface Cards
+   Hero Photo Stage (Asymmetric Editorial Frame + Soft Buttercream Offset)
+   ========================================================================== */
+.hero-photo-stage {
+  position: relative;
+  padding: 0.25rem 0.625rem 0.625rem 0.25rem;
+}
+
+.hero-photo-backdrop {
+  position: absolute;
+  inset: 1rem 0 0 1rem;
+  border-radius: 1.5rem 4rem 1.5rem 4rem;
+  background-color: rgb(255 225 105 / 45%);
+  border: 1px solid rgb(0 71 255 / 16%);
+  pointer-events: none;
+}
+
+.hero-photo-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.5rem 4rem 1.5rem 4rem;
+  border: 1px solid rgb(0 71 255 / 16%);
+  background-color: #F9FAFC;
+  box-shadow:
+    0 24px 48px -24px rgb(17 24 39 / 24%),
+    0 8px 20px -12px rgb(0 71 255 / 18%);
+}
+
+/* ==========================================================================
+   Subtle Surface Cards & Semantic Shadows (Palette-Only RGB)
    ========================================================================== */
 .surface-card {
-  background-color: var(--bg-surface);
+  background-color: #F9FAFC;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-card);
-  box-shadow: 0 6px 20px -14px rgba(11, 31, 94, 0.14);
+  box-shadow: 0 6px 20px -14px rgb(17 24 39 / 14%);
   transition: border-color 0.25s var(--ease-editorial), box-shadow 0.25s var(--ease-editorial);
 }
 
 .surface-card:hover {
   border-color: var(--border-strong);
-  box-shadow: 0 10px 24px -14px rgba(22, 56, 166, 0.18);
+  box-shadow: 0 10px 24px -14px rgb(0 71 255 / 20%);
+}
+
+.elev-cerulean {
+  box-shadow: 0 8px 20px -10px rgb(0 71 255 / 40%);
+}
+
+.elev-cerulean-lg {
+  box-shadow: 0 14px 34px -18px rgb(0 71 255 / 38%);
+}
+
+.elev-charcoal {
+  box-shadow: 0 10px 24px -8px rgb(17 24 39 / 34%);
+}
+
+.elev-charcoal-sm {
+  box-shadow: 0 8px 24px -16px rgb(17 24 39 / 14%);
 }
 
 /* ==========================================================================
@@ -146,6 +209,25 @@
 
 [aria-expanded="true"] .accordion-chevron {
   transform: rotate(180deg);
+}
+
+.faq-num,
+.faq-toggle-pill {
+  transition: background-color 0.25s var(--ease-editorial), color 0.25s var(--ease-editorial);
+}
+
+[aria-expanded="true"] .faq-num {
+  background-color: #0047FF;
+  color: #F9FAFC;
+}
+
+[aria-expanded="true"] .faq-toggle-pill {
+  background-color: #FFE169;
+  color: #111827;
+}
+
+.faq-row:has([aria-expanded="true"]) {
+  background-color: rgb(0 71 255 / 3%);
 }
 
 /* ==========================================================================

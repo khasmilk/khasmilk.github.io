@@ -79,6 +79,16 @@ function initHeroActions(orderBuilderApi) {
       builderSection.scrollIntoView({ behavior: "smooth", block: "start" });
     });
   }
+
+  document.querySelectorAll("[data-select-plan]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const plan = btn.getAttribute("data-select-plan");
+      if (plan && orderBuilderApi && builderSection) {
+        orderBuilderApi.setPlan(plan);
+        builderSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+  });
 }
 
 /* ==========================================================================
@@ -104,7 +114,9 @@ function initOrderBuilder() {
   const qtyMinusBtn = document.getElementById("milk-qty-minus");
   const qtyPlusBtn = document.getElementById("milk-qty-plus");
   const qtyInput = document.getElementById("milk-qty-input");
+  const qtyStepperWrap = document.getElementById("milk-qty-stepper");
   const qtyErrorEl = document.getElementById("qty-error");
+  const qtyPresetButtons = document.querySelectorAll("[data-qty-preset]");
   const slotButtons = document.querySelectorAll("[data-delivery-slot]");
   const planButtons = document.querySelectorAll("[data-plan-type]");
   const nameInput = document.getElementById("estimator-name");
@@ -135,12 +147,12 @@ function initOrderBuilder() {
     buttons.forEach((btn) => {
       const active = btn.dataset[attr] === activeValue;
       btn.setAttribute("aria-pressed", String(active));
-      btn.classList.toggle("bg-[#1638A6]", active);
-      btn.classList.toggle("text-white", active);
-      btn.classList.toggle("border-[#1638A6]", active);
-      btn.classList.toggle("bg-white", !active);
-      btn.classList.toggle("text-[#11192E]", !active);
-      btn.classList.toggle("border-[#1638A6]/20", !active);
+      btn.classList.toggle("bg-[#0047FF]", active);
+      btn.classList.toggle("text-[#F9FAFC]", active);
+      btn.classList.toggle("border-[#0047FF]", active);
+      btn.classList.toggle("bg-[#F9FAFC]", !active);
+      btn.classList.toggle("text-[#111827]", !active);
+      btn.classList.toggle("border-[#0047FF]/20", !active);
     });
   }
 
@@ -198,8 +210,22 @@ function initOrderBuilder() {
     }
 
     qtyInput.setAttribute("aria-invalid", String(!valid));
-    qtyInput.classList.toggle("border-red-600", !valid);
-    qtyInput.classList.toggle("border-[#1638A6]/20", valid);
+    if (qtyStepperWrap) {
+      qtyStepperWrap.classList.toggle("border-[#FF7A59]", !valid);
+      qtyStepperWrap.classList.toggle("bg-[#FF7A59]/15", !valid);
+      qtyStepperWrap.classList.toggle("border-[#0047FF]/22", valid);
+      qtyStepperWrap.classList.toggle("bg-[#F9FAFC]", valid);
+    }
+
+    qtyPresetButtons.forEach((btn) => {
+      const presetVal = parseFloat(btn.dataset.qtyPreset || "0");
+      const active = valid && Number(state.qtyLtr.toFixed(2)) === presetVal;
+      btn.setAttribute("aria-pressed", String(active));
+      btn.classList.toggle("bg-[#FFE169]", active);
+      btn.classList.toggle("border-[#FFE169]", active);
+      btn.classList.toggle("bg-[#F9FAFC]", !active);
+      btn.classList.toggle("border-[#0047FF]/20", !active);
+    });
 
     setButtonGroupState(slotButtons, "deliverySlot", state.slot);
     setButtonGroupState(planButtons, "planType", state.plan);
@@ -264,6 +290,17 @@ function initOrderBuilder() {
     const parsed = parseFloat(e.target.value);
     state.qtyLtr = Number.isFinite(parsed) ? parsed : NaN;
     updateUI();
+  });
+
+  qtyPresetButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const next = parseFloat(btn.dataset.qtyPreset || "1");
+      if (Number.isFinite(next) && next >= BRAND_CONFIG.minOrderLtr) {
+        state.qtyLtr = next;
+        qtyInput.value = formatQty(next);
+        updateUI();
+      }
+    });
   });
 
   sendBtn.addEventListener("click", (e) => {
@@ -383,7 +420,7 @@ function initLaunchWaitlistForm() {
 
     if (digits.length < 10 || digits.length > 15) {
       statusEl.textContent = "Please enter a valid WhatsApp number (e.g., 0340 3031199).";
-      statusEl.className = "min-h-[1rem] text-xs text-[#FBF2DF]";
+      statusEl.className = "inline-flex min-h-[1rem] rounded-full bg-[#FF7A59] px-3 py-1 text-xs font-semibold text-[#111827]";
       input.focus();
       return;
     }
@@ -402,7 +439,7 @@ function initLaunchWaitlistForm() {
     }
 
     statusEl.textContent = "Saved! We will notify you on WhatsApp as soon as new dairy items launch.";
-    statusEl.className = "min-h-[1rem] text-xs text-[#DCE7FB]";
+    statusEl.className = "inline-flex min-h-[1rem] rounded-full bg-[#FFE169] px-3 py-1 text-xs font-semibold text-[#111827]";
     input.value = "";
   });
 }

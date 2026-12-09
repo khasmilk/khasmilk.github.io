@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "Premium hyper-local fresh milk & dairy doorstep delivery website for Mirpurkhas, Sindh.",
   "scripts": {
-    "build:css": "tailwindcss -i ./src/styles/input.css -o ./assets/css/styles.css --minify",
+    "build:css": "tailwindcss -i ./src/styles/input.css -o ./assets/css/styles.css",
     "watch:css": "tailwindcss -i ./src/styles/input.css -o ./assets/css/styles.css --watch"
   },
   "devDependencies": {
